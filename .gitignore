@@ -8,3 +8,6 @@
 /Models/train_cardiac_advocate_output/
 Models/__pycache__/cardiacadv.cpython-312.pyc
 /Security/.idea/
+/Models/adapters/
+/Models/data/
+/Models/training_output/
