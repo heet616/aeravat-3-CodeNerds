@@ -1,156 +1,215 @@
+"""RAG service for the prescriptions corpus.
+
+Provides a small FastAPI app that can build/load a FAISS index and serve retrieval
+over HTTP so it can be called from other systems (for example Spring-based services).
+
+Endpoints:
+- GET /health
+- POST /build-index { "model": "all-MiniLM-L6-v2", "outdir": "prescriptions_index" }
+- POST /retrieve { "query": "...", "k": 4 }
+
+Run:
+  .venv\Scripts\Activate.ps1
+  pip install fastapi uvicorn sentence-transformers faiss-cpu
+    python -m uvicorn simulator_trainer:app --host 0.0.0.0 --port 8080
 """
-simulator_trainer.py
-
-Lightweight training-only script to build and save a LoRA adapter
-from the prescriptions corpus. No server code included.
-
-Usage:
-  python simulator_trainer.py train [adapter_name]
-
-By default the adapter path is taken from ADAPTER_MAP; you can pass
-an explicit adapter name present in ADAPTER_MAP.
-"""
+from typing import List, Optional
 import os
 import json
-import argparse
-import torch
+import threading
 
-from transformers import AutoTokenizer, AutoModelForCausalLM, TrainingArguments, Trainer, DataCollatorForLanguageModeling
-from datasets import Dataset
-from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
 
+try:
+    from sentence_transformers import SentenceTransformer
+except Exception:
+    raise RuntimeError("sentence-transformers is required. Install it in your environment")
+
+try:
+    import faiss
+except Exception:
+    faiss = None
+
+try:
+    import torch
+    from transformers import AutoTokenizer, AutoModelForCausalLM
+except Exception:
+    torch = None
+    AutoTokenizer = None
+    AutoModelForCausalLM = None
 
 APP_DIR = os.path.dirname(__file__)
 CORPUS_PATH = os.path.join(APP_DIR, "prescriptions_aggregated.json")
-BASE_MODEL_ID = "Qwen/Qwen2.5-0.5B-Instruct"
+DEFAULT_INDEX_DIR = os.path.join(APP_DIR, "prescriptions_index")
+DEFAULT_GEN_MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
 
-# Where to save adapters by logical name. Update if you want different paths.
-ADAPTER_MAP = {
-    "cardiac": os.path.join(APP_DIR, "train_cardiac_advocate_adapter"),
-}
+app = FastAPI(title="RAG Service")
 
 
-def load_examples_from_corpus(min_chars=40):
-    if not os.path.exists(CORPUS_PATH):
-        raise FileNotFoundError(f"Corpus not found: {CORPUS_PATH}")
+class BuildIndexReq(BaseModel):
+    model: Optional[str] = "all-MiniLM-L6-v2"
+    outdir: Optional[str] = "prescriptions_index"
 
-    with open(CORPUS_PATH, "r", encoding="utf-8") as f:
-        items = json.load(f)
 
-    examples = []
-    for it in items:
-        name = it.get("name", "")
-        sections = it.get("sections", {})
-        # prefer adverse reactions section as a training target
-        adv = sections.get("adverse_reactions") or sections.get("adverse reactions") or ""
-        if not adv or len(adv) < min_chars:
-            # fall back to clinical_pharmacology or warnings
-            adv = sections.get("clinical_pharmacology") or sections.get("warnings_and_precautions") or ""
-        if not adv or len(adv) < min_chars:
-            continue
+class RetrieveReq(BaseModel):
+    query: str
+    k: Optional[int] = 4
 
-        prompt = (
-            f"Instruction: Summarize the main adverse reactions and monitoring recommendations for the drug {name}.\n\n"
-            "Context:\n"
-            f"{adv}\n\n"
-            "Answer:"
+
+class Retriever:
+    def __init__(self, index_dir: str, model_name: str = "all-MiniLM-L6-v2"):
+        self.index_dir = index_dir
+        self.model_name = model_name
+        self.model = SentenceTransformer(model_name)
+        self.index = None
+        self.docs = []
+        self.lock = threading.Lock()
+        self._loaded = False
+        self._load_if_exists()
+
+    def _load_if_exists(self):
+        idx_path = os.path.join(self.index_dir, "index.faiss")
+        docs_path = os.path.join(self.index_dir, "docs.json")
+        if os.path.exists(idx_path) and os.path.exists(docs_path):
+            if faiss is None:
+                raise RuntimeError("faiss not available in this Python environment")
+            self.index = faiss.read_index(idx_path)
+            with open(docs_path, "r", encoding="utf-8") as f:
+                self.docs = json.load(f)
+            self._loaded = True
+
+    def build(self, corpus_path: str, outdir: str):
+        texts = self._load_texts(corpus_path)
+        os.makedirs(outdir, exist_ok=True)
+        emb = self.model.encode(texts, show_progress_bar=True, convert_to_numpy=True)
+        dim = emb.shape[1]
+        if faiss is None:
+            raise RuntimeError("faiss is required to build the index; install faiss-cpu or faiss-gpu")
+        index = faiss.IndexFlatL2(dim)
+        index.add(emb)
+        faiss.write_index(index, os.path.join(outdir, "index.faiss"))
+        with open(os.path.join(outdir, "docs.json"), "w", encoding="utf-8") as f:
+            json.dump(texts, f, ensure_ascii=False)
+        # reload into memory
+        with self.lock:
+            self.index = index
+            self.docs = texts
+            self._loaded = True
+
+    def _load_texts(self, corpus_path: str) -> List[str]:
+        if not os.path.exists(corpus_path):
+            raise FileNotFoundError(corpus_path)
+        with open(corpus_path, "r", encoding="utf-8") as f:
+            items = json.load(f)
+        texts = []
+        for it in items:
+            name = it.get("name", "")
+            sections = it.get("sections", {})
+            body = "\n\n".join([v for v in sections.values() if isinstance(v, str) and v.strip()])
+            if body.strip():
+                texts.append(f"{name}\n\n{body}")
+        return texts
+
+    def retrieve(self, query: str, k: int = 4) -> List[str]:
+        if not self._loaded:
+            raise RuntimeError("Index not loaded. Build or load an index first")
+        q_emb = self.model.encode([query], convert_to_numpy=True)
+        D, I = self.index.search(q_emb, k)
+        results = []
+        for idx in I[0]:
+            if 0 <= idx < len(self.docs):
+                results.append(self.docs[idx])
+        return results
+
+
+# singleton retriever (will lazy-load if index exists at default path)
+retriever = Retriever(DEFAULT_INDEX_DIR)
+
+# Lazy-loaded generation model/tokenizer
+gen_tokenizer = None
+gen_model = None
+gen_lock = threading.Lock()
+
+
+class SimulationReq(BaseModel):
+    hypothesis: str
+    drugs: List[str]
+    k: Optional[int] = 4
+    max_new_tokens: Optional[int] = 256
+    temperature: Optional[float] = 0.2
+
+
+def _load_generation_model(model_id: str = DEFAULT_GEN_MODEL):
+    global gen_model, gen_tokenizer
+    with gen_lock:
+        if gen_model is not None and gen_tokenizer is not None:
+            return gen_tokenizer, gen_model
+        if AutoTokenizer is None or AutoModelForCausalLM is None:
+            raise RuntimeError("transformers is required for generation; install transformers")
+        gen_tokenizer = AutoTokenizer.from_pretrained(model_id, trust_remote_code=True)
+        gen_model = AutoModelForCausalLM.from_pretrained(model_id, trust_remote_code=True)
+        device = "cuda" if torch and torch.cuda.is_available() else "cpu"
+        gen_model.to(device)
+        return gen_tokenizer, gen_model
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "index_loaded": retriever._loaded}
+
+
+@app.post("/build-index")
+def build_index(req: BuildIndexReq):
+    outdir = os.path.join(APP_DIR, req.outdir)
+    try:
+        retriever.build(CORPUS_PATH, outdir)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+    return {"status": "built", "outdir": outdir}
+
+
+@app.post("/retrieve")
+def retrieve(req: RetrieveReq):
+    try:
+        results = retriever.retrieve(req.query, k=req.k or 4)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+    return {"query": req.query, "k": req.k, "results": results}
+
+
+@app.post("/simulate")
+def simulate(req: SimulationReq):
+    # retrieve contexts
+    try:
+        query = f"Hypothesis: {req.hypothesis}\nDrugs: {', '.join(req.drugs)}"
+        contexts = retriever.retrieve(query, k=req.k or 4)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"retrieval failed: {e}")
+
+    context_block = "\n\n--- Retrieved ---\n\n".join(contexts)
+    prompt = (
+        "Instruction: For the hypothesis and list of drugs, simulate the clinical outcomes if the hypothesis is true, "
+        "and if it is false. Include possible complications and likely timelines.\n\n"
+        "Context:\n" + context_block + "\n\n"
+        "Hypothesis:\n" + req.hypothesis + "\n\n"
+        "Drugs:\n" + ", ".join(req.drugs) + "\n\n"
+        "Answer:\n"
+    )
+
+    try:
+        tokenizer, model = _load_generation_model()
+        device = "cuda" if torch and torch.cuda.is_available() else "cpu"
+        inputs = tokenizer(prompt, return_tensors="pt", truncation=True, max_length=2048).to(device)
+        gen = model.generate(
+            **inputs,
+            max_new_tokens=req.max_new_tokens or 256,
+            temperature=req.temperature or 0.2,
+            do_sample=True,
+            eos_token_id=tokenizer.eos_token_id,
         )
-        text = prompt + " " + adv
-        examples.append({"text": text})
+        out = tokenizer.decode(gen[0], skip_special_tokens=True)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"generation failed: {e}")
 
-    return examples
-
-
-def tokenize_and_prepare_dataset(tokenizer, examples, max_length=1024):
-    ds = Dataset.from_list(examples)
-
-    def tokenize_fn(ex):
-        return tokenizer(ex["text"], truncation=True, max_length=max_length)
-
-    tokenized = ds.map(tokenize_fn, batched=False, remove_columns=["text"])
-    return tokenized
-
-
-def train_adapter(
-    adapter_output_dir: str,
-    base_model_id: str = BASE_MODEL_ID,
-    num_train_epochs: int = 1,
-    per_device_train_batch_size: int = 2,
-    max_length: int = 1024,
-):
-    print("Preparing training examples from corpus...")
-    examples = load_examples_from_corpus()
-    if len(examples) == 0:
-        raise RuntimeError("No suitable training examples found in corpus.")
-
-    print(f"Found {len(examples)} examples; loading tokenizer and base model {base_model_id}...")
-    tokenizer = AutoTokenizer.from_pretrained(base_model_id, trust_remote_code=True)
-    model = AutoModelForCausalLM.from_pretrained(base_model_id, trust_remote_code=True)
-
-    tokenized = tokenize_and_prepare_dataset(tokenizer, examples, max_length=max_length)
-    data_collator = DataCollatorForLanguageModeling(tokenizer=tokenizer, mlm=False)
-
-    # prepare model for PEFT LoRA training
-    model = prepare_model_for_kbit_training(model)
-    lora_config = LoraConfig(
-        r=8,
-        lora_alpha=32,
-        target_modules=["q_proj", "v_proj", "k_proj", "o_proj"],
-        lora_dropout=0.05,
-        bias="none",
-        task_type="CAUSAL_LM",
-    )
-    model = get_peft_model(model, lora_config)
-
-    training_args = TrainingArguments(
-        output_dir=adapter_output_dir + "_train",
-        num_train_epochs=num_train_epochs,
-        per_device_train_batch_size=per_device_train_batch_size,
-        logging_steps=10,
-        save_strategy="no",
-        fp16=torch.cuda.is_available(),
-    )
-
-    trainer = Trainer(
-        model=model,
-        args=training_args,
-        train_dataset=tokenized,
-        data_collator=data_collator,
-    )
-
-    print("Starting training (this may take time depending on your hardware)...")
-    trainer.train()
-
-    os.makedirs(adapter_output_dir, exist_ok=True)
-    print(f"Saving adapter to {adapter_output_dir}...")
-    model.save_pretrained(adapter_output_dir)
-    print("Adapter saved.")
-
-
-def main():
-    parser = argparse.ArgumentParser(description="Train a LoRA adapter from the prescriptions corpus.")
-    sub = parser.add_subparsers(dest="cmd")
-
-    t = sub.add_parser("train", help="Train adapter")
-    t.add_argument("adapter_name", nargs="?", help="Adapter key from ADAPTER_MAP to save into")
-    t.add_argument("--epochs", type=int, default=1)
-    t.add_argument("--batch-size", type=int, default=2)
-
-    args = parser.parse_args()
-
-    if args.cmd == "train":
-        adapter_name = args.adapter_name or list(ADAPTER_MAP.keys())[0]
-        if adapter_name not in ADAPTER_MAP:
-            raise KeyError(f"Adapter name '{adapter_name}' not in ADAPTER_MAP: {list(ADAPTER_MAP.keys())}")
-        outdir = ADAPTER_MAP[adapter_name]
-        train_adapter(
-            adapter_output_dir=outdir,
-            num_train_epochs=args.epochs,
-            per_device_train_batch_size=args.batch_size,
-        )
-    else:
-        parser.print_help()
-
-
-if __name__ == "__main__":
-    main()
+    return {"prompt": prompt, "output": out}
