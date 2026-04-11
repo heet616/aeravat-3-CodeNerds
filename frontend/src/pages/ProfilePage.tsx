@@ -6,12 +6,12 @@ import BrutalInput from "@/components/BrutalInput";
 
 const ProfilePage = () => {
   const [profile, setProfile] = useState({
-    name: "Dr. Sarah Chen",
-    email: "sarah.chen@hospital.com",
+    name: "Dr. Priya Gupta",
+    email: "priya.gupta@hospital.com",
     specialty: "Cardiology",
     age: "42",
     history: "Hypertension, managed with lisinopril 10mg",
-    treatments: "None active",
+    treatments: "Nonactive",
   });
   const [saved, setSaved] = useState(false);
 
@@ -29,7 +29,7 @@ const ProfilePage = () => {
     <div className="min-h-screen bg-background">
       <Navbar variant="app" />
       <main className="pt-14 max-w-2xl mx-auto px-4 py-8">
-        <h1 className="text-3xl font-heading mb-6">Profile</h1>
+        <h1 className="text-3xl font-heading mb-6 mt-5">Profile</h1>
         <BrutalCard className="bg-muted">
           <div className="space-y-4">
             {[

@@ -32,8 +32,8 @@ const SimulationPage = () => (
   <div className="min-h-screen bg-background">
     <Navbar variant="app" />
     <main className="pt-14 max-w-5xl mx-auto px-4 py-8">
-      <h1 className="text-3xl font-heading mb-2">Patient Trajectory Simulation</h1>
-      <p className="text-sm font-body text-muted-foreground mb-8">Comparing projected outcomes for Case CX-0047</p>
+      <h1 className="text-3xl font-heading mb-2 mt-5">Patient Trajectory Simulation</h1>
+      <p className="text-sm font-body text-muted-foreground mb-8 ">Comparing projected outcomes for Case CX-0047</p>
 
       <div className="grid md:grid-cols-2 gap-6">
         {scenarios.map((s) => (

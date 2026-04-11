@@ -8,17 +8,17 @@ import { motion } from "framer-motion";
 const agentOptions = [
   { name: "Cardiac Advocate", color: "#ef4444" },
   { name: "Vascular Advocate", color: "#f97316" },
-  { name: "Skeptic", color: "#dc2626" },
-  { name: "Inquisitor", color: "#06b6d4" },
-  { name: "Simulator", color: "#eab308" },
+  { name: "Pulmonary Advocate", color: "#dc2626" },
+  { name: "GI Advocate", color: "#06b6d4" },
+  { name: "Other Advocate", color: "#eab308" },
 ];
 
 const mockReplies: Record<string, string> = {
   "Cardiac Advocate": "The troponin kinetics in this case follow a classic STEMI pattern. The rise from 0.04 to 8.7 ng/mL over 6 hours indicates ongoing myocardial necrosis consistent with acute coronary occlusion.",
   "Vascular Advocate": "I flagged the D-dimer because in 15% of cases presenting as STEMI, the underlying cause is actually aortic dissection with coronary involvement. CTA is essential before catheterization.",
-  "Skeptic": "My role is to prevent premature consensus. In this case, two plausible diagnoses existed with conflicting evidence. Rushing to catheterization without ruling out dissection could be fatal.",
-  "Inquisitor": "The expected information value of a CTA was 0.89 — meaning it would resolve 89% of the remaining diagnostic uncertainty. That's well above the 0.6 threshold for recommending additional testing.",
-  "Simulator": "Under Scenario A (immediate PCI), projected 30-day survival is 94.2%. Under Scenario B (delayed for imaging), it drops to 71.3% if the diagnosis is indeed STEMI due to ongoing ischemia.",
+  "Pulmonary Advocate": "My role is to prevent premature consensus. In this case, two plausible diagnoses existed with conflicting evidence. Rushing to catheterization without ruling out dissection could be fatal.",
+  "GI Advocate": "The expected information value of a CTA was 0.89 — meaning it would resolve 89% of the remaining diagnostic uncertainty. That's well above the 0.6 threshold for recommending additional testing.",
+  "Other Advocate": "Under Scenario A (immediate PCI), projected 30-day survival is 94.2%. Under Scenario B (delayed for imaging), it drops to 71.3% if the diagnosis is indeed STEMI due to ongoing ischemia.",
 };
 
 const ConversePage = () => {
@@ -40,7 +40,7 @@ const ConversePage = () => {
     <div className="min-h-screen bg-background">
       <Navbar variant="app" />
       <main className="pt-14 max-w-3xl mx-auto px-4 py-8">
-        <h1 className="text-3xl font-heading mb-6">Converse With Agent</h1>
+        <h1 className="text-3xl font-heading mb-6 mt-5">Converse With Agent</h1>
 
         {/* Agent selector */}
         <div className="flex flex-wrap gap-2 mb-6">

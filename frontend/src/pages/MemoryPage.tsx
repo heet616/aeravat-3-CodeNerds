@@ -18,7 +18,7 @@ const MemoryPage = () => (
   <div className="min-h-screen bg-background">
     <Navbar variant="app" />
     <main className="pt-14 max-w-5xl mx-auto px-4 py-8">
-      <h1 className="text-3xl font-heading mb-2">MNEMOS — Case Memory</h1>
+      <h1 className="text-3xl font-heading mb-2 mt-5">MNEMOS — Case Memory</h1>
       <p className="text-sm font-body text-muted-foreground mb-8">Similar past cases and systematic bias analysis</p>
 
       <h2 className="text-xl font-heading mb-4">Similar Past Cases</h2>
