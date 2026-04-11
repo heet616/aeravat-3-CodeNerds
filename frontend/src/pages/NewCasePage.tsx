@@ -1,18 +1,61 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Navbar from "@/components/Navbar";
 import BrutalButton from "@/components/BrutalButton";
 import BrutalInput from "@/components/BrutalInput";
 import BrutalCard from "@/components/BrutalCard";
-import { Upload, MessageSquare } from "lucide-react";
+import { Mic, MessageSquare, Square, Upload } from "lucide-react";
+
+type InputMode = "manual" | "chat" | "voice";
+
+type SpeechRecognitionLike = {
+  continuous: boolean;
+  interimResults: boolean;
+  lang: string;
+  onresult: ((event: any) => void) | null;
+  onerror: ((event: any) => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+};
+
+type SpeechRecognitionCtor = new () => SpeechRecognitionLike;
 
 const NewCasePage = () => {
+  const [inputMode, setInputMode] = useState<InputMode>("manual");
   const [symptoms, setSymptoms] = useState("");
   const [files, setFiles] = useState<string[]>([]);
-  const [chatMode, setChatMode] = useState(false);
   const [chatMessages, setChatMessages] = useState([
     { from: "system", text: "Hello, Doctor. Describe the patient's chief complaint." },
   ]);
   const [chatInput, setChatInput] = useState("");
+  const [isListening, setIsListening] = useState(false);
+  const [interimTranscript, setInterimTranscript] = useState("");
+  const [voiceError, setVoiceError] = useState("");
+  const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
+
+  const speechApi =
+    (window as Window & {
+      SpeechRecognition?: SpeechRecognitionCtor;
+      webkitSpeechRecognition?: SpeechRecognitionCtor;
+    }).SpeechRecognition ||
+    (window as Window & {
+      SpeechRecognition?: SpeechRecognitionCtor;
+      webkitSpeechRecognition?: SpeechRecognitionCtor;
+    }).webkitSpeechRecognition;
+
+  useEffect(() => {
+    return () => {
+      recognitionRef.current?.stop();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (inputMode !== "voice" && isListening) {
+      recognitionRef.current?.stop();
+      setIsListening(false);
+      setInterimTranscript("");
+    }
+  }, [inputMode, isListening]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
@@ -30,22 +73,86 @@ const NewCasePage = () => {
     setChatInput("");
   };
 
+  const startListening = () => {
+    if (!speechApi) {
+      setVoiceError("Voice-to-text is not supported in this browser.");
+      return;
+    }
+
+    if (!recognitionRef.current) {
+      const recognition = new speechApi();
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      recognition.lang = "en-IN";
+
+      recognition.onresult = (event) => {
+        let finalText = "";
+        let interimText = "";
+
+        for (let i = event.resultIndex; i < event.results.length; i += 1) {
+          const transcript = event.results[i][0]?.transcript ?? "";
+          if (event.results[i].isFinal) {
+            finalText += transcript;
+          } else {
+            interimText += transcript;
+          }
+        }
+
+        if (finalText.trim()) {
+          setSymptoms((prev) => {
+            const trimmedPrev = prev.trim();
+            const separator = trimmedPrev.length > 0 ? " " : "";
+            return `${trimmedPrev}${separator}${finalText.trim()}`;
+          });
+        }
+
+        setInterimTranscript(interimText);
+      };
+
+      recognition.onerror = (event) => {
+        setVoiceError(`Voice recognition error: ${event.error ?? "unknown error"}`);
+        setIsListening(false);
+      };
+
+      recognition.onend = () => {
+        setIsListening(false);
+        setInterimTranscript("");
+      };
+
+      recognitionRef.current = recognition;
+    }
+
+    setVoiceError("");
+    recognitionRef.current.lang = "en-IN";
+    recognitionRef.current.start();
+    setIsListening(true);
+  };
+
+  const stopListening = () => {
+    recognitionRef.current?.stop();
+    setIsListening(false);
+    setInterimTranscript("");
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar variant="app" />
       <main className="pt-14 max-w-3xl mx-auto px-4 py-8">
         <h1 className="text-3xl font-heading mb-6 mt-5">New Case</h1>
 
-        <div className="flex gap-2 mb-6">
-          <BrutalButton variant={chatMode ? "outline" : "primary"} size="sm" onClick={() => setChatMode(false)}>
+        <div className="flex gap-2 mb-6 flex-wrap">
+          <BrutalButton variant={inputMode === "manual" ? "primary" : "outline"} size="sm" onClick={() => setInputMode("manual")}>
             <Upload className="w-4 h-4 mr-1 inline" /> Manual Input
           </BrutalButton>
-          <BrutalButton variant={chatMode ? "primary" : "outline"} size="sm" onClick={() => setChatMode(true)}>
+          <BrutalButton variant={inputMode === "chat" ? "primary" : "outline"} size="sm" onClick={() => setInputMode("chat")}>
             <MessageSquare className="w-4 h-4 mr-1 inline" /> Guided Chat
+          </BrutalButton>
+          <BrutalButton variant={inputMode === "voice" ? "primary" : "outline"} size="sm" onClick={() => setInputMode("voice")}>
+            <Mic className="w-4 h-4 mr-1 inline" /> Voice to Text
           </BrutalButton>
         </div>
 
-        {!chatMode ? (
+        {inputMode === "manual" && (
           <div className="space-y-6">
             <BrutalCard className="bg-muted">
               <h3 className="font-heading text-lg mb-3">Upload Reports</h3>
@@ -75,7 +182,9 @@ const NewCasePage = () => {
 
             <BrutalButton size="lg" className="w-full">Submit Case for Deliberation</BrutalButton>
           </div>
-        ) : (
+        )}
+
+        {inputMode === "chat" && (
           <BrutalCard className="bg-muted">
             <div className="h-80 overflow-y-auto space-y-3 mb-4">
               {chatMessages.map((m, i) => (
@@ -98,6 +207,44 @@ const NewCasePage = () => {
               <BrutalButton onClick={sendChat}>Send</BrutalButton>
             </div>
           </BrutalCard>
+        )}
+
+        {inputMode === "voice" && (
+          <div className="space-y-6">
+            <BrutalCard className="bg-muted">
+              <h3 className="font-heading text-lg mb-3">Voice Intake</h3>
+              <p className="text-sm font-body mb-4 text-muted-foreground">
+                Start recording and speak naturally in English or Hindi. Your words will be transcribed into notes below.
+              </p>
+              <div className="flex gap-2 mb-4 flex-wrap">
+                <BrutalButton onClick={startListening} disabled={isListening}>
+                  <Mic className="w-4 h-4 mr-1" /> Start Listening
+                </BrutalButton>
+                <BrutalButton variant="outline" onClick={stopListening} disabled={!isListening}>
+                  <Square className="w-4 h-4 mr-1" /> Stop
+                </BrutalButton>
+              </div>
+              <div className="mb-2 text-sm font-body">
+                Status: {isListening ? "Listening..." : "Idle"} 
+              </div>
+              {voiceError && (
+                <div className="mb-3 text-sm font-body text-destructive">{voiceError}</div>
+              )}
+              {interimTranscript && (
+                <div className="mb-3 text-sm font-body italic text-muted-foreground">
+                  Live: {interimTranscript}
+                </div>
+              )}
+              <textarea
+                className="w-full border-2 border-cortex-black bg-background text-foreground px-4 py-3 font-body placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary min-h-[180px] resize-y"
+                placeholder="Voice transcript will appear here..."
+                value={symptoms}
+                onChange={(e) => setSymptoms(e.target.value)}
+              />
+            </BrutalCard>
+
+            <BrutalButton size="lg" className="w-full">Submit Case for Deliberation</BrutalButton>
+          </div>
         )}
       </main>
     </div>

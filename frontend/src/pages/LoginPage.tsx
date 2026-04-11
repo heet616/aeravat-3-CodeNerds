@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import BrutalButton from "@/components/BrutalButton";
 import BrutalInput from "@/components/BrutalInput";
 import BrutalCard from "@/components/BrutalCard";
+import { setAuthenticated } from "@/lib/auth";
 
 const LoginPage = () => {
 	const [username, setUsername] = useState("");
@@ -27,13 +28,9 @@ const LoginPage = () => {
 			});
 
 			if (response.ok) {
-				const data = await response.json();
-				// Assuming the backend returns a token in the Authorization header or response body
-				// Adjust this logic based on your specific backend JWT implementation
+				await response.json();
 				const token = response.headers.get("Authorization");
-				if (token) {
-					localStorage.setItem("token", token);
-				}
+				setAuthenticated(token);
 				navigate("/dashboard");
 			} else {
 				setError("Invalid username or password");

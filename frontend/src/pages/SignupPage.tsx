@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import BrutalButton from "@/components/BrutalButton";
 import BrutalInput from "@/components/BrutalInput";
 import BrutalCard from "@/components/BrutalCard";
+import { setAuthenticated } from "@/lib/auth";
 
 const SignupPage = () => {
   const [name, setName] = useState("");
@@ -38,6 +39,8 @@ const SignupPage = () => {
 
       if (response.ok) {
         setError("");
+        const token = response.headers.get("Authorization");
+        setAuthenticated(token);
         navigate("/dashboard");
       } else {
         const data = await response.json();
