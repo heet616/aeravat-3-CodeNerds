@@ -40,7 +40,7 @@ const LandingPage = () => (
         <div className="max-w-7xl mx-auto px-4 py-24 md:py-32">
           <div className="max-w-3xl">
             <div className="inline-block border-2 border-cortex-black bg-background text-foreground px-3 py-1 text-sm font-body mb-6 shadow-brutal-sm">
-              🧠 AI That Argues Before It Diagnoses
+              🧠 AI That Debates Before It Diagnoses
             </div>
             <h1 className="text-5xl md:text-7xl font-heading font-bold text-cortex-black leading-[1.05] mb-6">
               Diagnosis Through<br />Deliberation
@@ -50,7 +50,7 @@ const LandingPage = () => (
             </p>
             <div className="flex flex-wrap gap-3">
               <Link to="/signup"><BrutalButton size="lg">Start Deliberation</BrutalButton></Link>
-              <Link to="/login"><BrutalButton variant="outline" size="lg" className="bg-cortex-white">Login</BrutalButton></Link>
+              <Link to="/login"><BrutalButton variant="outline" size="lg" className="text-black">Login</BrutalButton></Link>
             </div>
           </div>
         </div>
