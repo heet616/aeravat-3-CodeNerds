@@ -1,0 +1,85 @@
+@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800,900&f[]=satoshi@400,500,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 150 14% 11%;
+    --foreground: 0 0% 100%;
+
+    --card: 150 14% 11%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 150 14% 11%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 45 100% 74%;
+    --primary-foreground: 0 0% 0%;
+
+    --secondary: 160 12% 75%;
+    --secondary-foreground: 0 0% 0%;
+
+    --muted: 150 10% 20%;
+    --muted-foreground: 160 12% 75%;
+
+    --accent: 45 100% 74%;
+    --accent-foreground: 0 0% 0%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 0%;
+    --input: 0 0% 0%;
+    --ring: 45 100% 74%;
+
+    --radius: 0px;
+
+    --sidebar-background: 150 14% 11%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 45 100% 74%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 150 10% 20%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 0%;
+    --sidebar-ring: 45 100% 74%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-bold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .shadow-brutal-sm {
+    box-shadow: 4px 4px 0px 0px #000;
+  }
+  .shadow-brutal-lg {
+    box-shadow: 8px 8px 0px 0px #000;
+  }
+  .shadow-brutal-none {
+    box-shadow: none;
+  }
+  .border-brutal {
+    border: 2px solid #000;
+  }
+  .dot-pattern {
+    background-image: radial-gradient(circle, #000 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  .dot-pattern-light {
+    background-image: radial-gradient(circle, rgba(0,0,0,0.15) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+}
