@@ -274,15 +274,7 @@ const NewCasePage = () => {
               />
             </BrutalCard>
 
-<<<<<<< Updated upstream
             <BrutalButton size="lg" className="w-full" onClick={submitCase}>Submit Case for Deliberation</BrutalButton>
-=======
-            {submitError && <div className="text-sm font-body text-destructive">{submitError}</div>}
-
-            <BrutalButton size="lg" className="w-full" onClick={handleSubmitCase} disabled={isSubmitting}>
-              {isSubmitting ? "Submitting..." : "Submit Case for Deliberation"}
-            </BrutalButton>
->>>>>>> Stashed changes
           </div>
         )}
 
@@ -308,14 +300,8 @@ const NewCasePage = () => {
               />
               <BrutalButton onClick={sendChat}>Send</BrutalButton>
             </div>
-<<<<<<< Updated upstream
             <BrutalButton size="lg" className="w-full mt-4" onClick={submitCase}>
               Submit Case for Deliberation
-=======
-            {submitError && <div className="text-sm font-body text-destructive mt-3">{submitError}</div>}
-            <BrutalButton size="lg" className="w-full mt-3" onClick={handleSubmitCase} disabled={isSubmitting}>
-              {isSubmitting ? "Submitting..." : "Submit Case for Deliberation"}
->>>>>>> Stashed changes
             </BrutalButton>
           </BrutalCard>
         )}
@@ -354,15 +340,7 @@ const NewCasePage = () => {
               />
             </BrutalCard>
 
-<<<<<<< Updated upstream
             <BrutalButton size="lg" className="w-full" onClick={submitCase}>Submit Case for Deliberation</BrutalButton>
-=======
-            {submitError && <div className="text-sm font-body text-destructive">{submitError}</div>}
-
-            <BrutalButton size="lg" className="w-full" onClick={handleSubmitCase} disabled={isSubmitting}>
-              {isSubmitting ? "Submitting..." : "Submit Case for Deliberation"}
-            </BrutalButton>
->>>>>>> Stashed changes
           </div>
         )}
       </main>
