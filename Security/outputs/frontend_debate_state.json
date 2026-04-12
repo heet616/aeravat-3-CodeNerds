@@ -1,0 +1,1523 @@
+{
+  "version" : "1.0",
+  "source" : "cortex-deliberation",
+  "updatedAt" : "2026-04-12T04:56:08.178828600Z",
+  "current" : {
+    "id" : "cx-live-1775969768166",
+    "caseId" : "123",
+    "title" : "Live Deliberation for 123",
+    "caseSummary" : "Patient case with Acute-onset epigastric distress and profuse diaphoresis. Graph tracks post-scribe flow between agents.",
+    "initialPrompt" : "CORTEX presiding. Debate in 3 rounds with strict uncertainty checks and evidence reconciliation.",
+    "finalDiagnosis" : "Insufficient evidence to reach a definitive diagnosis.",
+    "diagnosisScores" : {
+      "Insufficient evidence to reach a definitive diagnosis." : 90
+    },
+    "agents" : [ {
+      "name" : "CORTEX",
+      "role" : "Orchestrator",
+      "color" : "#0f172a",
+      "confidence" : 85,
+      "status" : "active"
+    }, {
+      "name" : "Cardiac Advocate",
+      "role" : "Advocate",
+      "color" : "#ef4444",
+      "confidence" : 64,
+      "status" : "active"
+    }, {
+      "name" : "Simulator",
+      "role" : "Forecaster",
+      "color" : "#eab308",
+      "confidence" : 52,
+      "status" : "idle"
+    }, {
+      "name" : "Inquisitor",
+      "role" : "Info Seeker",
+      "color" : "#06b6d4",
+      "confidence" : 50,
+      "status" : "idle"
+    }, {
+      "name" : "Skeptic",
+      "role" : "Challenger",
+      "color" : "#dc2626",
+      "confidence" : 50,
+      "status" : "speaking"
+    }, {
+      "name" : "Scribe",
+      "role" : "Court Reporter",
+      "color" : "#22c55e",
+      "confidence" : 90,
+      "status" : "idle"
+    } ],
+    "steps" : [ {
+      "id" : "cx-live-1775969768166-r1-s1",
+      "round" : 1,
+      "step" : 1,
+      "speaker" : "Scribe",
+      "role" : "Court Reporter",
+      "type" : "scribe",
+      "content" : "74-year-old female with a history of end-stage renal disease (ESRD) and Type 2 Diabetes presents to the ED with acute-onset epigastric distress and profuse diaphoresis that began 2 hours ago. On arrival, she is visibly tachypneic and appears 'gray.'\n\nInitial vitals: Heart rate 112 bpm (sinus tachycardia), Blood Pressure 178/94, and O2 saturation 89% on room air. Physical exa...",
+      "delayMs" : 2000,
+      "scribeNote" : "Scribe event logged in pipeline."
+    }, {
+      "id" : "cx-live-1775969768166-r1-s2",
+      "round" : 1,
+      "step" : 2,
+      "speaker" : "Scribe",
+      "role" : "Court Reporter",
+      "type" : "scribe",
+      "content" : "{\"demographics\":{\"age\":\"74\",\"sex\":\"female\"},\"vitals\":{\"heart_rate\":\"112 bpm\",\"blood_pressure\":\"178/94\",\"o2_saturation\":\"89%\"},\"labs\":{\"Troponin-I\":\"0.45 ng/mL\"},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"Acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"Acute-onset epigastric distress ...",
+      "delayMs" : 2000,
+      "scribeNote" : "Scribe event logged in pipeline."
+    }, {
+      "id" : "cx-live-1775969768166-r1-s3",
+      "round" : 1,
+      "step" : 3,
+      "speaker" : "Cardiac Advocate",
+      "role" : "Advocate",
+      "type" : "claim",
+      "content" : "{\"demographics\":{\"age\":\"74\",\"sex\":\"female\"},\"vitals\":{\"heart_rate\":\"112 bpm\",\"blood_pressure\":\"178/94\",\"o2_saturation\":\"89%\"},\"labs\":{\"Troponin-I\":\"0.45 ng/mL\"},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"Acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"Acute-onset epigastric distress ...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s4",
+      "round" : 1,
+      "step" : 4,
+      "speaker" : "Cardiac Advocate",
+      "role" : "Advocate",
+      "type" : "response",
+      "content" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"supporting_evidence\":[\"Elevated Troponin-I level (0.45 ng/mL)\",\"Tachycardia (112 bpm)\",\"Hypertension (178/94 mmHg)\",\"Acute-onset epigastric distress and profuse diaphoresis\"],\"proposed_treatment\":[\"Administer Aspirin 325mg PO\",\"Administer Nitroglycerin 0.4mg SL q 5 minutes ...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s5",
+      "round" : 1,
+      "step" : 5,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "claim",
+      "content" : "{\"demographics\":{\"age\":\"74\",\"sex\":\"female\"},\"vitals\":{\"heart_rate\":\"112 bpm\",\"blood_pressure\":\"178/94\",\"o2_saturation\":\"89%\"},\"labs\":{\"Troponin-I\":\"0.45 ng/mL\"},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"Acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"Acute-onset epigastric distress ...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s6",
+      "round" : 1,
+      "step" : 6,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "response",
+      "content" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS)\",\"supporting_evidence\":[\"Elevated troponin levels (0.45 ng/mL)\",\"Tachycardia (heart rate: 112 bpm)\",\"Hypertension (blood pressure: 178/94)\",\"Acute-onset epigastric distress and profuse diaphoresis\"],\"proposed_treatment\":[\"Aspirin administration\",\"Oxygen therapy\",\"Nitroglycerin administration\",\"Elevated troponin levels\",\"ECG monitor...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s7",
+      "round" : 1,
+      "step" : 7,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "claim",
+      "content" : "{\"demographics\":{\"age\":\"74\",\"sex\":\"female\"},\"vitals\":{\"heart_rate\":\"112 bpm\",\"blood_pressure\":\"178/94\",\"o2_saturation\":\"89%\"},\"labs\":{\"Troponin-I\":\"0.45 ng/mL\"},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"Acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"Acute-onset epigastric distress ...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s8",
+      "round" : 1,
+      "step" : 8,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "response",
+      "content" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS)\",\"supporting_evidence\":[\"Elevated heart rate (112 bpm)\",\"Hypertension (178/94)\",\"Low oxygen saturation (89%)\",\"Elevated Troponin-I levels (0.45 ng/mL)\",\"Patient's age and sex (74-year-old female)\"],\"proposed_treatment\":[\"Administer Aspirin 325mg orally\",\"Initiate Oxygen Therapy\",\"Order ECG and Troponin levels\",\"Consider Unfractiona...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s9",
+      "round" : 1,
+      "step" : 9,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "claim",
+      "content" : "{\"demographics\":{\"age\":\"74\",\"sex\":\"female\"},\"vitals\":{\"heart_rate\":\"112 bpm\",\"blood_pressure\":\"178/94\",\"o2_saturation\":\"89%\"},\"labs\":{\"Troponin-I\":\"0.45 ng/mL\"},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"Acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"Acute-onset epigastric distress ...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s10",
+      "round" : 1,
+      "step" : 10,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "response",
+      "content" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS)\",\"supporting_evidence\":[\"Tachycardia (heart rate 112 bpm)\",\"Hypertension (blood pressure 178/94)\",\"Low oxygen saturation (89%)\",\"Elevated troponin-I levels (0.45 ng/mL)\",\"Acute-onset epigastric distress and profuse diaphoresis\"],\"proposed_treatment\":[\"Aspirin\",\"Pain management with Morphine\",\"Oxygen therapy\",\"Nitroglycerin\",\"Elevat...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s11",
+      "round" : 1,
+      "step" : 11,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "claim",
+      "content" : "{\"demographics\":{\"age\":\"74\",\"sex\":\"female\"},\"vitals\":{\"heart_rate\":\"112 bpm\",\"blood_pressure\":\"178/94\",\"o2_saturation\":\"89%\"},\"labs\":{\"Troponin-I\":\"0.45 ng/mL\"},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"Acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"Acute-onset epigastric distress ...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s12",
+      "round" : 1,
+      "step" : 12,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "response",
+      "content" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS)\",\"supporting_evidence\":[\"Elevated heart rate (112 bpm)\",\"Elevated blood pressure (178/94)\",\"Low oxygen saturation (89%)\",\"Elevated Troponin-I (0.45 ng/mL)\"],\"proposed_treatment\":[\"Administer Aspirin\",\"Administer Nitroglycerin\",\"Administer Morphine\",\"Order ECG and Troponin levels\",\"Consider angiography and possible PCI\"],\"confidence...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s13",
+      "round" : 1,
+      "step" : 13,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "claim",
+      "content" : "{\"demographics\":{\"age\":\"74\",\"sex\":\"female\"},\"vitals\":{\"heart_rate\":\"112 bpm\",\"blood_pressure\":\"178/94\",\"o2_saturation\":\"89%\"},\"labs\":{\"Troponin-I\":\"0.45 ng/mL\"},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"Acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"Acute-onset epigastric distress ...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s14",
+      "round" : 1,
+      "step" : 14,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "response",
+      "content" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS)\",\"supporting_evidence\":[\"Elevated troponin levels (0.45 ng/mL)\",\"Tachycardia (112 bpm)\",\"Hypertension (178/94)\",\"Low oxygen saturation (89%)\"],\"proposed_treatment\":[\"Aspirin administration\",\"Oxygen therapy\",\"Nitroglycerin administration\",\"Elevated troponin levels indicate myocardial damage, so we need to consider coronary angiograp...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s15",
+      "round" : 1,
+      "step" : 15,
+      "speaker" : "Simulator",
+      "role" : "Forecaster",
+      "type" : "simulation",
+      "content" : "patient_json: {\"demographics\":{\"age\":\"74\",\"sex\":\"female\"},\"vitals\":{\"heart_rate\":\"112 bpm\",\"blood_pressure\":\"178/94\",\"o2_saturation\":\"89%\"},\"labs\":{\"Troponin-I\":\"0.45 ng/mL\"},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"Acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"Acute-onset epigas...",
+      "delayMs" : 2000,
+      "simulationNote" : "Simulation update from live pipeline."
+    }, {
+      "id" : "cx-live-1775969768166-r1-s16",
+      "round" : 1,
+      "step" : 16,
+      "speaker" : "Simulator",
+      "role" : "Forecaster",
+      "type" : "simulation",
+      "content" : "{\"medications_analyzed\":[\"Aspirin\",\"Nitroglycerin\"],\"critical_risks\":[\"Risk of bleeding due to Aspirin\",\"Risk of hypotension due to Nitroglycerin\"],\"absolute_contraindications\":[\"Penicillin allergy\"],\"recommended_monitoring\":[\"Monitor for signs of bleeding due to Aspirin\",\"Monitor for signs of hypotension due to Nitroglycerin\",\"Monitor renal function due to ESRD\"],\"risk_scor...",
+      "delayMs" : 2000,
+      "simulationNote" : "Simulation update from live pipeline."
+    }, {
+      "id" : "cx-live-1775969768166-r1-s17",
+      "round" : 1,
+      "step" : 17,
+      "speaker" : "Inquisitor",
+      "role" : "Info Seeker",
+      "type" : "info",
+      "content" : "patient_json: {\"demographics\":{\"age\":\"74\",\"sex\":\"female\"},\"vitals\":{\"heart_rate\":\"112 bpm\",\"blood_pressure\":\"178/94\",\"o2_saturation\":\"89%\"},\"labs\":{\"Troponin-I\":\"0.45 ng/mL\"},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"Acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"Acute-onset epigas...",
+      "delayMs" : 2000,
+      "infoRequest" : "Live data quality check recorded."
+    }, {
+      "id" : "cx-live-1775969768166-r1-s18",
+      "round" : 1,
+      "step" : 18,
+      "speaker" : "Inquisitor",
+      "role" : "Info Seeker",
+      "type" : "info",
+      "content" : "{\"assumed_but_unverified\":[\"Patient's cardiac risk factors are not explicitly stated\",\"The relationship between the patient's symptoms and lab results is not fully explained\",\"The likelihood of alternative diagnoses is not quantified\"],\"critical_missing_tests\":[\"ECG to confirm ST-Elevation Myocardial Infarction (STEMI)\",\"Cardiac biomarkers (e.g. CK-MB, myoglobin) to confirm ...",
+      "delayMs" : 2000,
+      "infoRequest" : "Live data quality check recorded."
+    }, {
+      "id" : "cx-live-1775969768166-r1-s19",
+      "round" : 1,
+      "step" : 19,
+      "speaker" : "Skeptic",
+      "role" : "Challenger",
+      "type" : "challenge",
+      "content" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"supporting_evidence\":[\"Elevated Troponin-I level (0.45 ng/mL)\",\"Tachycardia (112 bpm)\",\"Hypertension (178/94 mmHg)\",\"Acute-onset epigastric distress and profuse diaphoresis\"],\"proposed_treatment\":[\"Administer Aspirin 325mg PO\",\"Administer Nitroglycerin 0.4mg SL q 5 minutes ...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s20",
+      "round" : 1,
+      "step" : 20,
+      "speaker" : "Skeptic",
+      "role" : "Challenger",
+      "type" : "challenge",
+      "content" : "{\"logical_fallacies\":[\"Appeal to probability\",\"Slippery slope fallacy\",\"False dichotomy\"],\"cognitive_biases\":[\"Confirmation bias\",\"Anchoring bias\",\"Availability heuristic\"],\"alternative_diagnoses\":[\"Gastroesophageal reflux disease (GERD)\",\"Anxiety\",\"Panic attack\",\"Acute gastritis\",\"Cardiac tamponade\"],\"severity_of_critique\":\"Severe\",\"confidence_penalty\":0.5,\"most_compelling_...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s21",
+      "round" : 1,
+      "step" : 21,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "claim",
+      "content" : "transcript_length=9477, current_scores={cardiac=0.5, gi=0.5, psych=0.5, pulmonary=0.5, rare=0.5, vascular=0.5}",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s22",
+      "round" : 1,
+      "step" : 22,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "response",
+      "content" : "{\"status\":\"ok\",\"winningHypothesis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"highestScore\":0.9,\"recommendHumanReview\":true,\"newScores\":{\"cardiac\":0.9,\"gi\":0.8,\"psych\":0.8,\"pulmonary\":0.8,\"rare\":0.8,\"vascular\":0.8}}",
+      "delayMs" : 2000
+    } ],
+    "evidence" : [ {
+      "title" : "Advocate Evidence",
+      "detail" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"supporting_evidence\":[\"Elevated Troponin-I level (0.45 ng/mL)\",\"Tachycardia (112 bpm)\",\"Hypertension (178/94 mmHg)..."
+    }, {
+      "title" : "Advocate Evidence",
+      "detail" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS)\",\"supporting_evidence\":[\"Elevated troponin levels (0.45 ng/mL)\",\"Tachycardia (heart rate: 112 bpm)\",\"Hypertension (blood pressure: 178/94)\",\"Acute-onset epigastric distress ..."
+    }, {
+      "title" : "Advocate Evidence",
+      "detail" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS)\",\"supporting_evidence\":[\"Elevated heart rate (112 bpm)\",\"Hypertension (178/94)\",\"Low oxygen saturation (89%)\",\"Elevated Troponin-I levels (0.45 ng/mL)\",\"Patient's age and se..."
+    } ],
+    "simulation" : [ {
+      "title" : "Simulator Branch",
+      "detail" : "{\"medications_analyzed\":[\"Aspirin\",\"Nitroglycerin\"],\"critical_risks\":[\"Risk of bleeding due to Aspirin\",\"Risk of hypotension due to Nitroglycerin\"],\"absolute_contraindications\":[\"Penicillin allergy\"],\"recommended_monitoring\":[\"Monitor fo..."
+    } ],
+    "infoRequests" : [ {
+      "title" : "Inquisitor Request",
+      "detail" : "patient_json: {\"demographics\":{\"age\":\"74\",\"sex\":\"female\"},\"vitals\":{\"heart_rate\":\"112 bpm\",\"blood_pressure\":\"178/94\",\"o2_saturation\":\"89%\"},\"labs\":{\"Troponin-I\":\"0.45 ng/mL\"},\"medications\":[\"Metformin\",\"Lisinopril\",\"A...",
+      "status" : "Captured"
+    } ],
+    "pastCases" : [ ],
+    "memoryUpdates" : [ ],
+    "scribeOutput" : {
+      "summary" : "Insufficient evidence to reach a definitive diagnosis. with post-scribe pipeline trace persisted.",
+      "confidenceBand" : "85% - 95%",
+      "rounds" : 1,
+      "certificate" : "Consensus certified by CORTEX with full trace.",
+      "timeline" : [ {
+        "time" : "2026-04-12T04:56:08.168641Z",
+        "event" : "Scribe normalization completed."
+      }, {
+        "time" : "2026-04-12T04:56:08.168641Z",
+        "event" : "Post-scribe multi-agent pipeline executed."
+      } ]
+    }
+  },
+  "history" : [ {
+    "id" : "cx-live-1775968165932",
+    "caseId" : "123",
+    "title" : "Live Deliberation for 123",
+    "caseSummary" : "Patient case with acute-onset epigastric distress and profuse diaphoresis. Graph tracks post-scribe flow between agents.",
+    "initialPrompt" : "CORTEX presiding. Debate in 3 rounds with strict uncertainty checks and evidence reconciliation.",
+    "finalDiagnosis" : "Undetermined",
+    "diagnosisScores" : {
+      "Undetermined" : 60
+    },
+    "agents" : [ {
+      "name" : "CORTEX",
+      "role" : "Orchestrator",
+      "color" : "#0f172a",
+      "confidence" : 85,
+      "status" : "active"
+    }, {
+      "name" : "Cardiac Advocate",
+      "role" : "Advocate",
+      "color" : "#ef4444",
+      "confidence" : 64,
+      "status" : "active"
+    }, {
+      "name" : "Simulator",
+      "role" : "Forecaster",
+      "color" : "#eab308",
+      "confidence" : 52,
+      "status" : "idle"
+    }, {
+      "name" : "Inquisitor",
+      "role" : "Info Seeker",
+      "color" : "#06b6d4",
+      "confidence" : 50,
+      "status" : "idle"
+    }, {
+      "name" : "Skeptic",
+      "role" : "Challenger",
+      "color" : "#dc2626",
+      "confidence" : 50,
+      "status" : "speaking"
+    }, {
+      "name" : "Scribe",
+      "role" : "Court Reporter",
+      "color" : "#22c55e",
+      "confidence" : 90,
+      "status" : "idle"
+    } ],
+    "steps" : [ {
+      "id" : "cx-live-1775968165932-r1-s1",
+      "round" : 1,
+      "step" : 1,
+      "speaker" : "Scribe",
+      "role" : "Court Reporter",
+      "type" : "scribe",
+      "content" : "\"74-year-old female with a history of end-stage renal disease (ESRD) and Type 2 Diabetes presents to the ED with acute-onset epigastric distress and profuse diaphoresis that began 2 hours ago. On arrival, she is visibly tachypneic and appears 'gray.'\n\nInitial vitals: Heart rate 112 bpm (sinus tachycardia), Blood Pressure 178/94, and O2 saturation 89% on room air. Physical ex...",
+      "delayMs" : 2000,
+      "scribeNote" : "Scribe event logged in pipeline."
+    }, {
+      "id" : "cx-live-1775968165932-r1-s2",
+      "round" : 1,
+      "step" : 2,
+      "speaker" : "Scribe",
+      "role" : "Court Reporter",
+      "type" : "scribe",
+      "content" : "{\"demographics\":{\"age\":74,\"gender\":\"female\"},\"vitals\":{\"heart_rate\":112,\"blood_pressure\":178,\"o2_saturation\":89},\"labs\":{\"Troponin-I\":0.45},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"acute-onset epigastric distress and profuse diaphores...",
+      "delayMs" : 2000,
+      "scribeNote" : "Scribe event logged in pipeline."
+    }, {
+      "id" : "cx-live-1775968165932-r1-s3",
+      "round" : 1,
+      "step" : 3,
+      "speaker" : "Cardiac Advocate",
+      "role" : "Advocate",
+      "type" : "claim",
+      "content" : "{\"demographics\":{\"age\":74,\"gender\":\"female\"},\"vitals\":{\"heart_rate\":112,\"blood_pressure\":178,\"o2_saturation\":89},\"labs\":{\"Troponin-I\":0.45},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"acute-onset epigastric distress and profuse diaphores...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968165932-r1-s4",
+      "round" : 1,
+      "step" : 4,
+      "speaker" : "Cardiac Advocate",
+      "role" : "Advocate",
+      "type" : "response",
+      "content" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"supporting_evidence\":[\"Elevated heart rate (112bpm) and blood pressure (178mmHg) suggesting possible cardiac stress,\",\"Profuse diaphoresis and acute-onset epigastric distress consistent with ACS symptoms,\",\"Elevated Troponin-I level (0.45) indicating possible myocardial dam...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968165932-r1-s5",
+      "round" : 1,
+      "step" : 5,
+      "speaker" : "Simulator",
+      "role" : "Forecaster",
+      "type" : "simulation",
+      "content" : "patient_json: {\"demographics\":{\"age\":74,\"gender\":\"female\"},\"vitals\":{\"heart_rate\":112,\"blood_pressure\":178,\"o2_saturation\":89},\"labs\":{\"Troponin-I\":0.45},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"acute-onset epigastric distress and pro...",
+      "delayMs" : 2000,
+      "simulationNote" : "Simulation update from live pipeline."
+    }, {
+      "id" : "cx-live-1775968165932-r1-s6",
+      "round" : 1,
+      "step" : 6,
+      "speaker" : "Simulator",
+      "role" : "Forecaster",
+      "type" : "simulation",
+      "content" : "{\"medications_analyzed\":[\"Aspirin\",\"Nitroglycerin\"],\"critical_risks\":[\"Increased risk of cardiac complications if not treated promptly\",\"Possible ST-Elevation Myocardial Infarction (STEMI)\",\"Elevated Troponin-I level indicating possible myocardial damage\"],\"absolute_contraindications\":[\"Patient's history of end-stage renal disease (ESRD) increasing risk of cardiovascular dis...",
+      "delayMs" : 2000,
+      "simulationNote" : "Simulation update from live pipeline."
+    }, {
+      "id" : "cx-live-1775968165932-r1-s7",
+      "round" : 1,
+      "step" : 7,
+      "speaker" : "Inquisitor",
+      "role" : "Info Seeker",
+      "type" : "info",
+      "content" : "patient_json: {\"demographics\":{\"age\":74,\"gender\":\"female\"},\"vitals\":{\"heart_rate\":112,\"blood_pressure\":178,\"o2_saturation\":89},\"labs\":{\"Troponin-I\":0.45},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"acute-onset epigastric distress and pro...",
+      "delayMs" : 2000,
+      "infoRequest" : "Live data quality check recorded."
+    }, {
+      "id" : "cx-live-1775968165932-r1-s8",
+      "round" : 1,
+      "step" : 8,
+      "speaker" : "Inquisitor",
+      "role" : "Info Seeker",
+      "type" : "info",
+      "content" : "{\"assumed_but_unverified\":[\"Patient's symptoms are consistent with ACS symptoms\",\"Elevated Troponin-I level indicates possible myocardial damage\"],\"critical_missing_tests\":[\"ECG to confirm STEMI\",\"Further diagnostic testing to rule out pulmonary embolism or aortic dissection\"],\"nice_to_have_data\":[\"Patient's medical history, including any previous cardiac events or condition...",
+      "delayMs" : 2000,
+      "infoRequest" : "Live data quality check recorded."
+    }, {
+      "id" : "cx-live-1775968165932-r1-s9",
+      "round" : 1,
+      "step" : 9,
+      "speaker" : "Skeptic",
+      "role" : "Challenger",
+      "type" : "challenge",
+      "content" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"supporting_evidence\":[\"Elevated heart rate (112bpm) and blood pressure (178mmHg) suggesting possible cardiac stress,\",\"Profuse diaphoresis and acute-onset epigastric distress consistent with ACS symptoms,\",\"Elevated Troponin-I level (0.45) indicating possible myocardial dam...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968165932-r1-s10",
+      "round" : 1,
+      "step" : 10,
+      "speaker" : "Skeptic",
+      "role" : "Challenger",
+      "type" : "challenge",
+      "content" : "{\"logical_fallacies\":[\"False Dichotomy\",\"Slippery Slope\"],\"cognitive_biases\":[\"Confirmation Bias\",\"Anchoring Bias\"],\"alternative_diagnoses\":[\"Pulmonary Embolism\",\"Aortic Dissection\"],\"severity_of_critique\":\"Severe\",\"confidence_penalty\":0.5,\"most_compelling_objection\":\"The proposed diagnosis relies heavily on a single elevated Troponin-I level, which may not be specific enoug...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968165932-r1-s11",
+      "round" : 1,
+      "step" : 11,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "claim",
+      "content" : "transcript_length=5186, current_scores={INQUISITOR=0.5, PULMONARY_ADVOCATE=0.5, SKEPTIC=0.5, SIMULATOR=0.5, CARDIAC_ADVOCATE=0.5}",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968165932-r1-s12",
+      "round" : 1,
+      "step" : 12,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "response",
+      "content" : "{\"status\":\"ok\",\"winningHypothesis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"highestScore\":0.8,\"recommendHumanReview\":true,\"newScores\":{\"INQUISITOR\":0.2,\"PULMONARY_ADVOCATE\":0.2,\"SKEPTIC\":0.2,\"SIMULATOR\":0.8,\"CARDIAC_ADVOCATE\":0.8}}",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968165932-r2-s13",
+      "round" : 2,
+      "step" : 13,
+      "speaker" : "Cardiac Advocate",
+      "role" : "Advocate",
+      "type" : "claim",
+      "content" : "{\"demographics\":{\"age\":74,\"gender\":\"female\"},\"vitals\":{\"heart_rate\":112,\"blood_pressure\":178,\"o2_saturation\":89},\"labs\":{\"Troponin-I\":0.45},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"acute-onset epigastric distress and profuse diaphores...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968165932-r2-s14",
+      "round" : 2,
+      "step" : 14,
+      "speaker" : "Cardiac Advocate",
+      "role" : "Advocate",
+      "type" : "response",
+      "content" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"supporting_evidence\":[\"Elevated Troponin-I level (0.45 ng/mL) indicating myocardial damage\",\"Acute-onset epigastric distress and profuse diaphoresis consistent with cardiac ischemia\",\"Tachycardia (heart rate 112 bpm) and hypertension (blood pressure 178/?? mmHg) suggesting ...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968165932-r2-s15",
+      "round" : 2,
+      "step" : 15,
+      "speaker" : "Simulator",
+      "role" : "Forecaster",
+      "type" : "simulation",
+      "content" : "patient_json: {\"demographics\":{\"age\":74,\"gender\":\"female\"},\"vitals\":{\"heart_rate\":112,\"blood_pressure\":178,\"o2_saturation\":89},\"labs\":{\"Troponin-I\":0.45},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"acute-onset epigastric distress and pro...",
+      "delayMs" : 2000,
+      "simulationNote" : "Simulation update from live pipeline."
+    }, {
+      "id" : "cx-live-1775968165932-r2-s16",
+      "round" : 2,
+      "step" : 16,
+      "speaker" : "Simulator",
+      "role" : "Forecaster",
+      "type" : "simulation",
+      "content" : "{\"medications_analyzed\":[\"Aspirin\",\"Prasugrel\",\"unfractionated heparin\"],\"critical_risks\":[\"Risk of bleeding due to concomitant use of aspirin and unfractionated heparin\",\"Risk of serotonin syndrome due to concomitant use of Prasugrel and other serotonergic agents (e.g. fluoxetine)\",\"Risk of cardiac complications due to patient's history of end-stage renal disease and Type 2...",
+      "delayMs" : 2000,
+      "simulationNote" : "Simulation update from live pipeline."
+    }, {
+      "id" : "cx-live-1775968165932-r2-s17",
+      "round" : 2,
+      "step" : 17,
+      "speaker" : "Inquisitor",
+      "role" : "Info Seeker",
+      "type" : "info",
+      "content" : "patient_json: {\"demographics\":{\"age\":74,\"gender\":\"female\"},\"vitals\":{\"heart_rate\":112,\"blood_pressure\":178,\"o2_saturation\":89},\"labs\":{\"Troponin-I\":0.45},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"acute-onset epigastric distress and pro...",
+      "delayMs" : 2000,
+      "infoRequest" : "Live data quality check recorded."
+    }, {
+      "id" : "cx-live-1775968165932-r2-s18",
+      "round" : 2,
+      "step" : 18,
+      "speaker" : "Inquisitor",
+      "role" : "Info Seeker",
+      "type" : "info",
+      "content" : "{\"assumed_but_unverified\":[\"Patient's symptoms are consistent with cardiac ischemia\",\"Patient's history of end-stage renal disease and Type 2 Diabetes increases the likelihood of cardiac complications\"],\"critical_missing_tests\":[\"ECG to confirm ST-Elevation Myocardial Infarction (STEMI)\",\"Cardiac biomarkers (e.g. CK-MB, myoglobin) to confirm myocardial damage\",\"Imaging studi...",
+      "delayMs" : 2000,
+      "infoRequest" : "Live data quality check recorded."
+    }, {
+      "id" : "cx-live-1775968165932-r2-s19",
+      "round" : 2,
+      "step" : 19,
+      "speaker" : "Skeptic",
+      "role" : "Challenger",
+      "type" : "challenge",
+      "content" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"supporting_evidence\":[\"Elevated Troponin-I level (0.45 ng/mL) indicating myocardial damage\",\"Acute-onset epigastric distress and profuse diaphoresis consistent with cardiac ischemia\",\"Tachycardia (heart rate 112 bpm) and hypertension (blood pressure 178/?? mmHg) suggesting ...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968165932-r2-s20",
+      "round" : 2,
+      "step" : 20,
+      "speaker" : "Skeptic",
+      "role" : "Challenger",
+      "type" : "challenge",
+      "content" : "{\"logical_fallacies\":[\"Post Hoc Ergo Propter Hoc\",\"Slippery Slope Fallacy\",\"False Dichotomy\"],\"cognitive_biases\":[\"Confirmation Bias\",\"Anchoring Bias\",\"Availability Heuristic\"],\"alternative_diagnoses\":[\"Pulmonary Embolism\",\"Aortic Dissection\",\"Acute Gastrointestinal Bleeding\",\"Cardiac Tamponade\"],\"severity_of_critique\":\"Severe\",\"confidence_penalty\":0.5,\"most_compelling_objec...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968165932-r2-s21",
+      "round" : 2,
+      "step" : 21,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "claim",
+      "content" : "transcript_length=9891, current_scores={INQUISITOR=0.2, PULMONARY_ADVOCATE=0.2, SKEPTIC=0.2, SIMULATOR=0.8, CARDIAC_ADVOCATE=0.8}",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968165932-r2-s22",
+      "round" : 2,
+      "step" : 22,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "response",
+      "content" : "{\"status\":\"ok\",\"winningHypothesis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"highestScore\":0.8,\"recommendHumanReview\":true,\"newScores\":{\"INQUISITOR\":0.4,\"PULMONARY_ADVOCATE\":0.2,\"SKEPTIC\":0.35,\"SIMULATOR\":0.8,\"CARDIAC_ADVOCATE\":0.85}}",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968165932-r3-s23",
+      "round" : 3,
+      "step" : 23,
+      "speaker" : "Cardiac Advocate",
+      "role" : "Advocate",
+      "type" : "claim",
+      "content" : "{\"demographics\":{\"age\":74,\"gender\":\"female\"},\"vitals\":{\"heart_rate\":112,\"blood_pressure\":178,\"o2_saturation\":89},\"labs\":{\"Troponin-I\":0.45},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"acute-onset epigastric distress and profuse diaphores...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968165932-r3-s24",
+      "round" : 3,
+      "step" : 24,
+      "speaker" : "Cardiac Advocate",
+      "role" : "Advocate",
+      "type" : "response",
+      "content" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"supporting_evidence\":[\"Elevated Troponin-I level (0.45 ng/mL)\",\"Tachycardia (heart rate 112 bpm)\",\"Hypertension (blood pressure 178 mmHg)\",\"Acute onset of epigastric distress and profuse diaphoresis\"],\"proposed_treatment\":[\"Administer Aspirin and P2Y12 inhibitor\",\"Activate ...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968165932-r3-s25",
+      "round" : 3,
+      "step" : 25,
+      "speaker" : "Simulator",
+      "role" : "Forecaster",
+      "type" : "simulation",
+      "content" : "patient_json: {\"demographics\":{\"age\":74,\"gender\":\"female\"},\"vitals\":{\"heart_rate\":112,\"blood_pressure\":178,\"o2_saturation\":89},\"labs\":{\"Troponin-I\":0.45},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"acute-onset epigastric distress and pro...",
+      "delayMs" : 2000,
+      "simulationNote" : "Simulation update from live pipeline."
+    }, {
+      "id" : "cx-live-1775968165932-r3-s26",
+      "round" : 3,
+      "step" : 26,
+      "speaker" : "Simulator",
+      "role" : "Forecaster",
+      "type" : "simulation",
+      "content" : "{\"medications_analyzed\":[\"Aspirin\",\"P2Y12 inhibitor\"],\"critical_risks\":[\"Suicidal thoughts and behaviors in children, adolescents, and young adults\",\"Serotonin syndrome\"],\"absolute_contraindications\":[\"End-stage renal disease (ESRD)\"],\"recommended_monitoring\":[\"Troponin-I levels\",\"Cardiac function\",\"Serotonin levels\"],\"risk_score\":0.8,\"safe_to_proceed\":false,\"reasoning\":\"The...",
+      "delayMs" : 2000,
+      "simulationNote" : "Simulation update from live pipeline."
+    }, {
+      "id" : "cx-live-1775968165932-r3-s27",
+      "round" : 3,
+      "step" : 27,
+      "speaker" : "Inquisitor",
+      "role" : "Info Seeker",
+      "type" : "info",
+      "content" : "patient_json: {\"demographics\":{\"age\":74,\"gender\":\"female\"},\"vitals\":{\"heart_rate\":112,\"blood_pressure\":178,\"o2_saturation\":89},\"labs\":{\"Troponin-I\":0.45},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"acute-onset epigastric distress and pro...",
+      "delayMs" : 2000,
+      "infoRequest" : "Live data quality check recorded."
+    }, {
+      "id" : "cx-live-1775968165932-r3-s28",
+      "round" : 3,
+      "step" : 28,
+      "speaker" : "Inquisitor",
+      "role" : "Info Seeker",
+      "type" : "info",
+      "content" : "{\"assumed_but_unverified\":[\"Patient's cardiac symptoms are consistent with ACS and STEMI\",\"Elevated troponin level is indicative of myocardial damage\",\"Tachycardia and hypertension are common in ACS and STEMI\"],\"critical_missing_tests\":[\"ECG to confirm ST-elevation\",\"Cardiac biomarkers (e.g. CK-MB, myoglobin) to confirm myocardial damage\",\"Imaging studies (e.g. echocardiogra...",
+      "delayMs" : 2000,
+      "infoRequest" : "Live data quality check recorded."
+    }, {
+      "id" : "cx-live-1775968165932-r3-s29",
+      "round" : 3,
+      "step" : 29,
+      "speaker" : "Skeptic",
+      "role" : "Challenger",
+      "type" : "challenge",
+      "content" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"supporting_evidence\":[\"Elevated Troponin-I level (0.45 ng/mL)\",\"Tachycardia (heart rate 112 bpm)\",\"Hypertension (blood pressure 178 mmHg)\",\"Acute onset of epigastric distress and profuse diaphoresis\"],\"proposed_treatment\":[\"Administer Aspirin and P2Y12 inhibitor\",\"Activate ...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968165932-r3-s30",
+      "round" : 3,
+      "step" : 30,
+      "speaker" : "Skeptic",
+      "role" : "Challenger",
+      "type" : "challenge",
+      "content" : "{\"logical_fallacies\":[\"Appeal to probability\",\"Slippery slope fallacy\"],\"cognitive_biases\":[\"Confirmation bias\",\"Anchoring bias\",\"Availability heuristic\"],\"alternative_diagnoses\":[\"Gastroesophageal reflux disease (GERD)\",\"Anxiety\",\"Panic attack\",\"Costochondritis\"],\"severity_of_critique\":\"Severe\",\"confidence_penalty\":0.5,\"most_compelling_objection\":\"The proposed diagnosis rel...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968165932-r3-s31",
+      "round" : 3,
+      "step" : 31,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "claim",
+      "content" : "transcript_length=14072, current_scores={INQUISITOR=0.4, PULMONARY_ADVOCATE=0.2, SKEPTIC=0.35, SIMULATOR=0.8, CARDIAC_ADVOCATE=0.85}",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968165932-r3-s32",
+      "round" : 3,
+      "step" : 32,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "response",
+      "content" : "{\"status\":\"ok\",\"winningHypothesis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"highestScore\":0.85,\"recommendHumanReview\":true,\"newScores\":{\"INQUISITOR\":0.4,\"PULMONARY_ADVOCATE\":0.2,\"SKEPTIC\":0.35,\"SIMULATOR\":0.8,\"CARDIAC_ADVOCATE\":0.85}}",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968165932-r4-s33",
+      "round" : 4,
+      "step" : 33,
+      "speaker" : "Cardiac Advocate",
+      "role" : "Advocate",
+      "type" : "claim",
+      "content" : "{\"demographics\":{\"age\":74,\"gender\":\"female\"},\"vitals\":{\"heart_rate\":112,\"blood_pressure\":178,\"o2_saturation\":89},\"labs\":{\"Troponin-I\":0.45},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"acute-onset epigastric distress and profuse diaphores...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968165932-r4-s34",
+      "round" : 4,
+      "step" : 34,
+      "speaker" : "Cardiac Advocate",
+      "role" : "Advocate",
+      "type" : "response",
+      "content" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"supporting_evidence\":[\"Elevated Troponin-I levels (0.45 ng/mL)\",\"Tachycardia (heart rate 112 bpm)\",\"Hypertension (blood pressure 178 mmHg)\",\"Acute onset epigastric distress and profuse diaphoresis\"],\"proposed_treatment\":[\"Administer Aspirin and P2Y12 inhibitor\",\"Activate Ca...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968165932-r4-s35",
+      "round" : 4,
+      "step" : 35,
+      "speaker" : "Simulator",
+      "role" : "Forecaster",
+      "type" : "simulation",
+      "content" : "patient_json: {\"demographics\":{\"age\":74,\"gender\":\"female\"},\"vitals\":{\"heart_rate\":112,\"blood_pressure\":178,\"o2_saturation\":89},\"labs\":{\"Troponin-I\":0.45},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"acute-onset epigastric distress and pro...",
+      "delayMs" : 2000,
+      "simulationNote" : "Simulation update from live pipeline."
+    }, {
+      "id" : "cx-live-1775968165932-r4-s36",
+      "round" : 4,
+      "step" : 36,
+      "speaker" : "Simulator",
+      "role" : "Forecaster",
+      "type" : "simulation",
+      "content" : "{\"medications_analyzed\":[\"Aspirin\",\"P2Y12 inhibitor\",\"Opioid analgesia\"],\"critical_risks\":[\"Serotonin syndrome with concomitant use of Aspirin and P2Y12 inhibitor\",\"Increased risk of serious cardiovascular thrombotic events with Aspirin\",\"Opioid analgesia may worsen respiratory depression in patients with end-stage renal disease\"],\"absolute_contraindications\":[\"Penicillin al...",
+      "delayMs" : 2000,
+      "simulationNote" : "Simulation update from live pipeline."
+    }, {
+      "id" : "cx-live-1775968165932-r4-s37",
+      "round" : 4,
+      "step" : 37,
+      "speaker" : "Inquisitor",
+      "role" : "Info Seeker",
+      "type" : "info",
+      "content" : "patient_json: {\"demographics\":{\"age\":74,\"gender\":\"female\"},\"vitals\":{\"heart_rate\":112,\"blood_pressure\":178,\"o2_saturation\":89},\"labs\":{\"Troponin-I\":0.45},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"acute-onset epigastric distress and pro...",
+      "delayMs" : 2000,
+      "infoRequest" : "Live data quality check recorded."
+    }, {
+      "id" : "cx-live-1775968165932-r4-s38",
+      "round" : 4,
+      "step" : 38,
+      "speaker" : "Inquisitor",
+      "role" : "Info Seeker",
+      "type" : "info",
+      "content" : "{\"assumed_but_unverified\":[\"Patient's cardiac symptoms are consistent with ACS and STEMI\",\"Elevated troponin levels are indicative of myocardial damage\",\"History of end-stage renal disease and Type 2 Diabetes increases risk of cardiovascular disease\"],\"critical_missing_tests\":[\"ECG to confirm ST-elevation\",\"Cardiac biomarkers (e.g. CK-MB, myoglobin) to confirm myocardial dam...",
+      "delayMs" : 2000,
+      "infoRequest" : "Live data quality check recorded."
+    }, {
+      "id" : "cx-live-1775968165932-r4-s39",
+      "round" : 4,
+      "step" : 39,
+      "speaker" : "Skeptic",
+      "role" : "Challenger",
+      "type" : "challenge",
+      "content" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"supporting_evidence\":[\"Elevated Troponin-I levels (0.45 ng/mL)\",\"Tachycardia (heart rate 112 bpm)\",\"Hypertension (blood pressure 178 mmHg)\",\"Acute onset epigastric distress and profuse diaphoresis\"],\"proposed_treatment\":[\"Administer Aspirin and P2Y12 inhibitor\",\"Activate Ca...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968165932-r4-s40",
+      "round" : 4,
+      "step" : 40,
+      "speaker" : "Skeptic",
+      "role" : "Challenger",
+      "type" : "challenge",
+      "content" : "{\"logical_fallacies\":[\"Appeal to authority\",\"Slippery slope\"],\"cognitive_biases\":[\"Confirmation bias\",\"Anchoring bias\"],\"alternative_diagnoses\":[\"Gastroesophageal reflux disease\",\"Anxiety\",\"Pulmonary embolism\"],\"severity_of_critique\":\"Severe\",\"confidence_penalty\":0.5,\"most_compelling_objection\":\"The proposed diagnosis relies heavily on the patient's history of end-stage rena...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968165932-r4-s41",
+      "round" : 4,
+      "step" : 41,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "claim",
+      "content" : "transcript_length=18725, current_scores={INQUISITOR=0.4, PULMONARY_ADVOCATE=0.2, SKEPTIC=0.35, SIMULATOR=0.8, CARDIAC_ADVOCATE=0.85}",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968165932-r4-s42",
+      "round" : 4,
+      "step" : 42,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "response",
+      "content" : "{\"status\":\"ok\",\"winningHypothesis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"highestScore\":0.85,\"recommendHumanReview\":false,\"newScores\":{\"INQUISITOR\":0.4,\"PULMONARY_ADVOCATE\":0.2,\"SKEPTIC\":0.35,\"SIMULATOR\":0.8,\"CARDIAC_ADVOCATE\":0.85}}",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968165932-r5-s43",
+      "round" : 5,
+      "step" : 43,
+      "speaker" : "Cardiac Advocate",
+      "role" : "Advocate",
+      "type" : "claim",
+      "content" : "{\"demographics\":{\"age\":74,\"gender\":\"female\"},\"vitals\":{\"heart_rate\":112,\"blood_pressure\":178,\"o2_saturation\":89},\"labs\":{\"Troponin-I\":0.45},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"acute-onset epigastric distress and profuse diaphores...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968165932-r5-s44",
+      "round" : 5,
+      "step" : 44,
+      "speaker" : "Cardiac Advocate",
+      "role" : "Advocate",
+      "type" : "response",
+      "content" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"supporting_evidence\":[\"Elevated Troponin-I level (0.45 ng/mL),\",\"Tachycardia (heart rate 112 bpm),\",\"Hypertension (blood pressure 178/ unknown),\",\"Acute onset epigastric distress and profuse diaphoresis\"],\"proposed_treatment\":[\"Administer Aspirin 325mg PO,\",\"Administer Nitr...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968165932-r5-s45",
+      "round" : 5,
+      "step" : 45,
+      "speaker" : "Simulator",
+      "role" : "Forecaster",
+      "type" : "simulation",
+      "content" : "patient_json: {\"demographics\":{\"age\":74,\"gender\":\"female\"},\"vitals\":{\"heart_rate\":112,\"blood_pressure\":178,\"o2_saturation\":89},\"labs\":{\"Troponin-I\":0.45},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"acute-onset epigastric distress and pro...",
+      "delayMs" : 2000,
+      "simulationNote" : "Simulation update from live pipeline."
+    }, {
+      "id" : "cx-live-1775968165932-r5-s46",
+      "round" : 5,
+      "step" : 46,
+      "speaker" : "Simulator",
+      "role" : "Forecaster",
+      "type" : "simulation",
+      "content" : "{\"medications_analyzed\":[\"Aspirin\",\"Nitroglycerin\"],\"critical_risks\":[\"Serotonin syndrome with concomitant use of Aspirin and other serotonergic agents\",\"Hypotension with Nitroglycerin\",\"Renal impairment with Aspirin in patients with end-stage renal disease (ESRD)\"],\"absolute_contraindications\":[\"Penicillin allergy\"],\"recommended_monitoring\":[\"Monitor for signs of serotonin ...",
+      "delayMs" : 2000,
+      "simulationNote" : "Simulation update from live pipeline."
+    }, {
+      "id" : "cx-live-1775968165932-r5-s47",
+      "round" : 5,
+      "step" : 47,
+      "speaker" : "Inquisitor",
+      "role" : "Info Seeker",
+      "type" : "info",
+      "content" : "patient_json: {\"demographics\":{\"age\":74,\"gender\":\"female\"},\"vitals\":{\"heart_rate\":112,\"blood_pressure\":178,\"o2_saturation\":89},\"labs\":{\"Troponin-I\":0.45},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"acute-onset epigastric distress and pro...",
+      "delayMs" : 2000,
+      "infoRequest" : "Live data quality check recorded."
+    }, {
+      "id" : "cx-live-1775968165932-r5-s48",
+      "round" : 5,
+      "step" : 48,
+      "speaker" : "Inquisitor",
+      "role" : "Info Seeker",
+      "type" : "info",
+      "content" : "{\"assumed_but_unverified\":[\"Patient's cardiac symptoms are consistent with ACS with possible STEMI\",\"Elevated troponin level is a strong indicator of myocardial infarction\",\"Acute onset epigastric distress and profuse diaphoresis are typical symptoms of ACS with possible STEMI\"],\"critical_missing_tests\":[\"ECG to confirm ST-elevation\",\"Cardiac biomarkers (e.g. CK-MB, myoglobi...",
+      "delayMs" : 2000,
+      "infoRequest" : "Live data quality check recorded."
+    }, {
+      "id" : "cx-live-1775968165932-r5-s49",
+      "round" : 5,
+      "step" : 49,
+      "speaker" : "Skeptic",
+      "role" : "Challenger",
+      "type" : "challenge",
+      "content" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"supporting_evidence\":[\"Elevated Troponin-I level (0.45 ng/mL),\",\"Tachycardia (heart rate 112 bpm),\",\"Hypertension (blood pressure 178/ unknown),\",\"Acute onset epigastric distress and profuse diaphoresis\"],\"proposed_treatment\":[\"Administer Aspirin 325mg PO,\",\"Administer Nitr...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968165932-r5-s50",
+      "round" : 5,
+      "step" : 50,
+      "speaker" : "Skeptic",
+      "role" : "Challenger",
+      "type" : "challenge",
+      "content" : "{\"logical_fallacies\":[\"Appeal to probability\",\"False dichotomy\"],\"cognitive_biases\":[\"Confirmation bias\",\"Anchoring bias\"],\"alternative_diagnoses\":[\"Gastroesophageal reflux disease (GERD)\",\"Anxiety\",\"Panic attack\"],\"severity_of_critique\":\"Severe\",\"confidence_penalty\":0.5,\"most_compelling_objection\":\"The proposed diagnosis relies heavily on a single elevated troponin level, w...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968165932-r5-s51",
+      "round" : 5,
+      "step" : 51,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "claim",
+      "content" : "transcript_length=23322, current_scores={INQUISITOR=0.4, PULMONARY_ADVOCATE=0.2, SKEPTIC=0.35, SIMULATOR=0.8, CARDIAC_ADVOCATE=0.85}",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968165932-r5-s52",
+      "round" : 5,
+      "step" : 52,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "response",
+      "content" : "{\"status\":\"ok\",\"winningHypothesis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"highestScore\":0.85,\"recommendHumanReview\":true,\"newScores\":{\"INQUISITOR\":0.4,\"PULMONARY_ADVOCATE\":0.2,\"SKEPTIC\":0.35,\"SIMULATOR\":0.8,\"CARDIAC_ADVOCATE\":0.85}}",
+      "delayMs" : 2000
+    } ],
+    "evidence" : [ {
+      "title" : "Advocate Evidence",
+      "detail" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"supporting_evidence\":[\"Elevated heart rate (112bpm) and blood pressure (178mmHg) suggesting possible cardiac stres..."
+    }, {
+      "title" : "Advocate Evidence",
+      "detail" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"supporting_evidence\":[\"Elevated Troponin-I level (0.45 ng/mL) indicating myocardial damage\",\"Acute-onset epigastri..."
+    }, {
+      "title" : "Advocate Evidence",
+      "detail" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"supporting_evidence\":[\"Elevated Troponin-I level (0.45 ng/mL)\",\"Tachycardia (heart rate 112 bpm)\",\"Hypertension (b..."
+    } ],
+    "simulation" : [ {
+      "title" : "Simulator Branch",
+      "detail" : "{\"medications_analyzed\":[\"Aspirin\",\"Nitroglycerin\"],\"critical_risks\":[\"Increased risk of cardiac complications if not treated promptly\",\"Possible ST-Elevation Myocardial Infarction (STEMI)\",\"Elevated Troponin-I level indicating possible ..."
+    }, {
+      "title" : "Simulator Branch",
+      "detail" : "{\"medications_analyzed\":[\"Aspirin\",\"Prasugrel\",\"unfractionated heparin\"],\"critical_risks\":[\"Risk of bleeding due to concomitant use of aspirin and unfractionated heparin\",\"Risk of serotonin syndrome due to concomitant use of Prasugrel an..."
+    }, {
+      "title" : "Simulator Branch",
+      "detail" : "{\"medications_analyzed\":[\"Aspirin\",\"P2Y12 inhibitor\"],\"critical_risks\":[\"Suicidal thoughts and behaviors in children, adolescents, and young adults\",\"Serotonin syndrome\"],\"absolute_contraindications\":[\"End-stage renal disease (ESRD)\"],\"r..."
+    }, {
+      "title" : "Simulator Branch",
+      "detail" : "{\"medications_analyzed\":[\"Aspirin\",\"P2Y12 inhibitor\",\"Opioid analgesia\"],\"critical_risks\":[\"Serotonin syndrome with concomitant use of Aspirin and P2Y12 inhibitor\",\"Increased risk of serious cardiovascular thrombotic events with Aspirin\"..."
+    }, {
+      "title" : "Simulator Branch",
+      "detail" : "{\"medications_analyzed\":[\"Aspirin\",\"Nitroglycerin\"],\"critical_risks\":[\"Serotonin syndrome with concomitant use of Aspirin and other serotonergic agents\",\"Hypotension with Nitroglycerin\",\"Renal impairment with Aspirin in patients with end..."
+    } ],
+    "infoRequests" : [ {
+      "title" : "Inquisitor Request",
+      "detail" : "patient_json: {\"demographics\":{\"age\":74,\"gender\":\"female\"},\"vitals\":{\"heart_rate\":112,\"blood_pressure\":178,\"o2_saturation\":89},\"labs\":{\"Troponin-I\":0.45},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":...",
+      "status" : "Captured"
+    }, {
+      "title" : "Inquisitor Request",
+      "detail" : "patient_json: {\"demographics\":{\"age\":74,\"gender\":\"female\"},\"vitals\":{\"heart_rate\":112,\"blood_pressure\":178,\"o2_saturation\":89},\"labs\":{\"Troponin-I\":0.45},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":...",
+      "status" : "Captured"
+    }, {
+      "title" : "Inquisitor Request",
+      "detail" : "patient_json: {\"demographics\":{\"age\":74,\"gender\":\"female\"},\"vitals\":{\"heart_rate\":112,\"blood_pressure\":178,\"o2_saturation\":89},\"labs\":{\"Troponin-I\":0.45},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":...",
+      "status" : "Captured"
+    }, {
+      "title" : "Inquisitor Request",
+      "detail" : "patient_json: {\"demographics\":{\"age\":74,\"gender\":\"female\"},\"vitals\":{\"heart_rate\":112,\"blood_pressure\":178,\"o2_saturation\":89},\"labs\":{\"Troponin-I\":0.45},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":...",
+      "status" : "Captured"
+    }, {
+      "title" : "Inquisitor Request",
+      "detail" : "patient_json: {\"demographics\":{\"age\":74,\"gender\":\"female\"},\"vitals\":{\"heart_rate\":112,\"blood_pressure\":178,\"o2_saturation\":89},\"labs\":{\"Troponin-I\":0.45},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":...",
+      "status" : "Captured"
+    } ],
+    "pastCases" : [ ],
+    "memoryUpdates" : [ ],
+    "scribeOutput" : {
+      "summary" : "No final verdict with post-scribe pipeline trace persisted.",
+      "confidenceBand" : "55% - 75%",
+      "rounds" : 5,
+      "certificate" : "No consensus certificate. Trace stored for review.",
+      "timeline" : [ {
+        "time" : "2026-04-12T04:29:25.932187400Z",
+        "event" : "Scribe normalization completed."
+      }, {
+        "time" : "2026-04-12T04:29:25.932187400Z",
+        "event" : "Post-scribe multi-agent pipeline executed."
+      } ]
+    }
+  }, {
+    "id" : "cx-live-1775968794463",
+    "caseId" : "123",
+    "title" : "Live Deliberation for 123",
+    "caseSummary" : "Patient case with Acute-onset epigastric distress and profuse diaphoresis. Graph tracks post-scribe flow between agents.",
+    "initialPrompt" : "CORTEX presiding. Debate in 3 rounds with strict uncertainty checks and evidence reconciliation.",
+    "finalDiagnosis" : "Uncertain",
+    "diagnosisScores" : {
+      "Uncertain" : 90
+    },
+    "agents" : [ {
+      "name" : "CORTEX",
+      "role" : "Orchestrator",
+      "color" : "#0f172a",
+      "confidence" : 85,
+      "status" : "active"
+    }, {
+      "name" : "Cardiac Advocate",
+      "role" : "Advocate",
+      "color" : "#ef4444",
+      "confidence" : 64,
+      "status" : "active"
+    }, {
+      "name" : "Simulator",
+      "role" : "Forecaster",
+      "color" : "#eab308",
+      "confidence" : 52,
+      "status" : "idle"
+    }, {
+      "name" : "Inquisitor",
+      "role" : "Info Seeker",
+      "color" : "#06b6d4",
+      "confidence" : 50,
+      "status" : "idle"
+    }, {
+      "name" : "Skeptic",
+      "role" : "Challenger",
+      "color" : "#dc2626",
+      "confidence" : 50,
+      "status" : "speaking"
+    }, {
+      "name" : "Scribe",
+      "role" : "Court Reporter",
+      "color" : "#22c55e",
+      "confidence" : 90,
+      "status" : "idle"
+    } ],
+    "steps" : [ {
+      "id" : "cx-live-1775968794463-r1-s1",
+      "round" : 1,
+      "step" : 1,
+      "speaker" : "Scribe",
+      "role" : "Court Reporter",
+      "type" : "scribe",
+      "content" : "74-year-old female with a history of end-stage renal disease (ESRD) and Type 2 Diabetes presents to the ED with acute-onset epigastric distress and profuse diaphoresis that began 2 hours ago. On arrival, she is visibly tachypneic and appears 'gray.'\n\nInitial vitals: Heart rate 112 bpm (sinus tachycardia), Blood Pressure 178/94, and O2 saturation 89% on room air. Physical exa...",
+      "delayMs" : 2000,
+      "scribeNote" : "Scribe event logged in pipeline."
+    }, {
+      "id" : "cx-live-1775968794463-r1-s2",
+      "round" : 1,
+      "step" : 2,
+      "speaker" : "Scribe",
+      "role" : "Court Reporter",
+      "type" : "scribe",
+      "content" : "{\"demographics\":{\"age\":\"74\",\"sex\":\"female\"},\"vitals\":{\"heart_rate\":\"112 bpm\",\"blood_pressure\":\"178/94\",\"o2_saturation\":\"89%\"},\"labs\":{\"Troponin-I\":\"0.45 ng/mL\"},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"Acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"Acute-onset epigastric distress ...",
+      "delayMs" : 2000,
+      "scribeNote" : "Scribe event logged in pipeline."
+    }, {
+      "id" : "cx-live-1775968794463-r1-s3",
+      "round" : 1,
+      "step" : 3,
+      "speaker" : "Cardiac Advocate",
+      "role" : "Advocate",
+      "type" : "claim",
+      "content" : "{\"demographics\":{\"age\":\"74\",\"sex\":\"female\"},\"vitals\":{\"heart_rate\":\"112 bpm\",\"blood_pressure\":\"178/94\",\"o2_saturation\":\"89%\"},\"labs\":{\"Troponin-I\":\"0.45 ng/mL\"},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"Acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"Acute-onset epigastric distress ...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968794463-r1-s4",
+      "round" : 1,
+      "step" : 4,
+      "speaker" : "Cardiac Advocate",
+      "role" : "Advocate",
+      "type" : "response",
+      "content" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"supporting_evidence\":[\"Patient's age and sex are risk factors for coronary artery disease,\",\"Patient's history of Type 2 Diabetes and ESRD are risk factors for cardiovascular disease,\",\"Patient's symptoms of acute-onset epigastric distress and profuse diaphoresis are consis...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968794463-r1-s5",
+      "round" : 1,
+      "step" : 5,
+      "speaker" : "Simulator",
+      "role" : "Forecaster",
+      "type" : "simulation",
+      "content" : "patient_json: {\"demographics\":{\"age\":\"74\",\"sex\":\"female\"},\"vitals\":{\"heart_rate\":\"112 bpm\",\"blood_pressure\":\"178/94\",\"o2_saturation\":\"89%\"},\"labs\":{\"Troponin-I\":\"0.45 ng/mL\"},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"Acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"Acute-onset epigas...",
+      "delayMs" : 2000,
+      "simulationNote" : "Simulation update from live pipeline."
+    }, {
+      "id" : "cx-live-1775968794463-r1-s6",
+      "round" : 1,
+      "step" : 6,
+      "speaker" : "Simulator",
+      "role" : "Forecaster",
+      "type" : "simulation",
+      "content" : "{\"medications_analyzed\":[\"Aspirin\",\"Nitroglycerin\"],\"critical_risks\":[\"Increased risk of serious cardiovascular thrombotic events, including myocardial infarction and stroke\",\"Uterine rupture, abortion, premature birth, or birth defects if administered to pregnant women\"],\"absolute_contraindications\":[\"Pregnancy\"],\"recommended_monitoring\":[\"ECG and Troponin-I levels for furt...",
+      "delayMs" : 2000,
+      "simulationNote" : "Simulation update from live pipeline."
+    }, {
+      "id" : "cx-live-1775968794463-r1-s7",
+      "round" : 1,
+      "step" : 7,
+      "speaker" : "Inquisitor",
+      "role" : "Info Seeker",
+      "type" : "info",
+      "content" : "patient_json: {\"demographics\":{\"age\":\"74\",\"sex\":\"female\"},\"vitals\":{\"heart_rate\":\"112 bpm\",\"blood_pressure\":\"178/94\",\"o2_saturation\":\"89%\"},\"labs\":{\"Troponin-I\":\"0.45 ng/mL\"},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"Acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"Acute-onset epigas...",
+      "delayMs" : 2000,
+      "infoRequest" : "Live data quality check recorded."
+    }, {
+      "id" : "cx-live-1775968794463-r1-s8",
+      "round" : 1,
+      "step" : 8,
+      "speaker" : "Inquisitor",
+      "role" : "Info Seeker",
+      "type" : "info",
+      "content" : "{\"assumed_but_unverified\":[\"Patient's symptoms of acute-onset epigastric distress and profuse diaphoresis are consistent with ACS\",\"Patient's elevated heart rate and blood pressure are consistent with ACS\",\"Patient's low oxygen saturation is consistent with ACS\"],\"critical_missing_tests\":[\"ECG to confirm ST-Elevation Myocardial Infarction (STEMI)\",\"Further evaluation of Trop...",
+      "delayMs" : 2000,
+      "infoRequest" : "Live data quality check recorded."
+    }, {
+      "id" : "cx-live-1775968794463-r1-s9",
+      "round" : 1,
+      "step" : 9,
+      "speaker" : "Skeptic",
+      "role" : "Challenger",
+      "type" : "challenge",
+      "content" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"supporting_evidence\":[\"Patient's age and sex are risk factors for coronary artery disease,\",\"Patient's history of Type 2 Diabetes and ESRD are risk factors for cardiovascular disease,\",\"Patient's symptoms of acute-onset epigastric distress and profuse diaphoresis are consis...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968794463-r1-s10",
+      "round" : 1,
+      "step" : 10,
+      "speaker" : "Skeptic",
+      "role" : "Challenger",
+      "type" : "challenge",
+      "content" : "{\"logical_fallacies\":[\"Appeal to Consequence\",\"Slippery Slope Fallacy\"],\"cognitive_biases\":[\"Confirmation Bias\",\"Anchoring Bias\"],\"alternative_diagnoses\":[\"Acute Pulmonary Embolism\",\"Acute Aortic Dissection\",\"Acute Gastrointestinal Bleeding\"],\"severity_of_critique\":\"Severe\",\"confidence_penalty\":0.5,\"most_compelling_objection\":\"The proposed diagnosis relies heavily on the pat...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968794463-r1-s11",
+      "round" : 1,
+      "step" : 11,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "claim",
+      "content" : "transcript_length=5228, current_scores={cardiac=0.5, gi=0.5, psych=0.5, pulmonary=0.5, rare=0.5, vascular=0.5}",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968794463-r1-s12",
+      "round" : 1,
+      "step" : 12,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "response",
+      "content" : "{\"status\":\"ok\",\"winningHypothesis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"highestScore\":0.7,\"recommendHumanReview\":true,\"newScores\":{\"cardiac\":0.7,\"gi\":0.3,\"psych\":0.0,\"pulmonary\":0.0,\"rare\":0.0,\"vascular\":0.0}}",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968794463-r2-s13",
+      "round" : 2,
+      "step" : 13,
+      "speaker" : "Cardiac Advocate",
+      "role" : "Advocate",
+      "type" : "claim",
+      "content" : "{\"demographics\":{\"age\":\"74\",\"sex\":\"female\"},\"vitals\":{\"heart_rate\":\"112 bpm\",\"blood_pressure\":\"178/94\",\"o2_saturation\":\"89%\"},\"labs\":{\"Troponin-I\":\"0.45 ng/mL\"},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"Acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"Acute-onset epigastric distress ...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968794463-r2-s14",
+      "round" : 2,
+      "step" : 14,
+      "speaker" : "Cardiac Advocate",
+      "role" : "Advocate",
+      "type" : "response",
+      "content" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"supporting_evidence\":[\"Elevated Troponin-I level (0.45 ng/mL) indicating myocardial damage,\",\"Acute-onset epigastric distress and profuse diaphoresis consistent with cardiac ischemia,\",\"Tachycardia (112 bpm) and hypertension (178/94) suggesting stress response to cardiac ev...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968794463-r2-s15",
+      "round" : 2,
+      "step" : 15,
+      "speaker" : "Simulator",
+      "role" : "Forecaster",
+      "type" : "simulation",
+      "content" : "patient_json: {\"demographics\":{\"age\":\"74\",\"sex\":\"female\"},\"vitals\":{\"heart_rate\":\"112 bpm\",\"blood_pressure\":\"178/94\",\"o2_saturation\":\"89%\"},\"labs\":{\"Troponin-I\":\"0.45 ng/mL\"},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"Acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"Acute-onset epigas...",
+      "delayMs" : 2000,
+      "simulationNote" : "Simulation update from live pipeline."
+    }, {
+      "id" : "cx-live-1775968794463-r2-s16",
+      "round" : 2,
+      "step" : 16,
+      "speaker" : "Simulator",
+      "role" : "Forecaster",
+      "type" : "simulation",
+      "content" : "{\"medications_analyzed\":[\"Aspirin\",\"Nitroglycerin\",\"Morphine\",\"Olanzapine\"],\"critical_risks\":[\"Increased risk of death in elderly patients with dementia-related psychosis\",\"Cerebrovascular adverse events (e.g., stroke, transient ischemic attack)\",\"Metabolic changes including hyperglycemia, dyslipidemia, and weight gain\"],\"absolute_contraindications\":[\"Olanzapine is not appro...",
+      "delayMs" : 2000,
+      "simulationNote" : "Simulation update from live pipeline."
+    }, {
+      "id" : "cx-live-1775968794463-r2-s17",
+      "round" : 2,
+      "step" : 17,
+      "speaker" : "Inquisitor",
+      "role" : "Info Seeker",
+      "type" : "info",
+      "content" : "patient_json: {\"demographics\":{\"age\":\"74\",\"sex\":\"female\"},\"vitals\":{\"heart_rate\":\"112 bpm\",\"blood_pressure\":\"178/94\",\"o2_saturation\":\"89%\"},\"labs\":{\"Troponin-I\":\"0.45 ng/mL\"},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"Acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"Acute-onset epigas...",
+      "delayMs" : 2000,
+      "infoRequest" : "Live data quality check recorded."
+    }, {
+      "id" : "cx-live-1775968794463-r2-s18",
+      "round" : 2,
+      "step" : 18,
+      "speaker" : "Inquisitor",
+      "role" : "Info Seeker",
+      "type" : "info",
+      "content" : "{\"assumed_but_unverified\":[\"Patient's symptoms are consistent with cardiac ischemia\",\"History of Type 2 Diabetes and ESRD increases risk of cardiovascular disease\"],\"critical_missing_tests\":[\"ECG to confirm ST-Elevation Myocardial Infarction (STEMI)\",\"Cardiac biomarkers (e.g. CK-MB, myoglobin) to confirm myocardial damage\",\"Imaging studies (e.g. echocardiogram, CT angiogram)...",
+      "delayMs" : 2000,
+      "infoRequest" : "Live data quality check recorded."
+    }, {
+      "id" : "cx-live-1775968794463-r2-s19",
+      "round" : 2,
+      "step" : 19,
+      "speaker" : "Skeptic",
+      "role" : "Challenger",
+      "type" : "challenge",
+      "content" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"supporting_evidence\":[\"Elevated Troponin-I level (0.45 ng/mL) indicating myocardial damage,\",\"Acute-onset epigastric distress and profuse diaphoresis consistent with cardiac ischemia,\",\"Tachycardia (112 bpm) and hypertension (178/94) suggesting stress response to cardiac ev...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968794463-r2-s20",
+      "round" : 2,
+      "step" : 20,
+      "speaker" : "Skeptic",
+      "role" : "Challenger",
+      "type" : "challenge",
+      "content" : "{\"logical_fallacies\":[\"Post Hoc Ergo Propter Hoc (After this, therefore because of this)\",\"Slippery Slope Fallacy\"],\"cognitive_biases\":[\"Confirmation Bias\",\"Anchoring Bias\"],\"alternative_diagnoses\":[\"Pulmonary Embolism\",\"Gastrointestinal Bleeding\"],\"severity_of_critique\":\"Severe\",\"confidence_penalty\":0.5,\"most_compelling_objection\":\"The proposed diagnosis relies heavily on t...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968794463-r2-s21",
+      "round" : 2,
+      "step" : 21,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "claim",
+      "content" : "transcript_length=10290, current_scores={cardiac=0.7, gi=0.3, psych=0.0, pulmonary=0.0, rare=0.0, vascular=0.0}",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775968794463-r2-s22",
+      "round" : 2,
+      "step" : 22,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "response",
+      "content" : "{\"status\":\"ok\",\"winningHypothesis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"highestScore\":0.9,\"recommendHumanReview\":false,\"newScores\":{\"cardiac\":0.9,\"gi\":0.3,\"psych\":0.0,\"pulmonary\":0.0,\"rare\":0.0,\"vascular\":0.0}}",
+      "delayMs" : 2000
+    } ],
+    "evidence" : [ {
+      "title" : "Advocate Evidence",
+      "detail" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"supporting_evidence\":[\"Patient's age and sex are risk factors for coronary artery disease,\",\"Patient's history of ..."
+    }, {
+      "title" : "Advocate Evidence",
+      "detail" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"supporting_evidence\":[\"Elevated Troponin-I level (0.45 ng/mL) indicating myocardial damage,\",\"Acute-onset epigastr..."
+    } ],
+    "simulation" : [ {
+      "title" : "Simulator Branch",
+      "detail" : "{\"medications_analyzed\":[\"Aspirin\",\"Nitroglycerin\"],\"critical_risks\":[\"Increased risk of serious cardiovascular thrombotic events, including myocardial infarction and stroke\",\"Uterine rupture, abortion, premature birth, or birth defects ..."
+    }, {
+      "title" : "Simulator Branch",
+      "detail" : "{\"medications_analyzed\":[\"Aspirin\",\"Nitroglycerin\",\"Morphine\",\"Olanzapine\"],\"critical_risks\":[\"Increased risk of death in elderly patients with dementia-related psychosis\",\"Cerebrovascular adverse events (e.g., stroke, transient ischemic..."
+    } ],
+    "infoRequests" : [ {
+      "title" : "Inquisitor Request",
+      "detail" : "patient_json: {\"demographics\":{\"age\":\"74\",\"sex\":\"female\"},\"vitals\":{\"heart_rate\":\"112 bpm\",\"blood_pressure\":\"178/94\",\"o2_saturation\":\"89%\"},\"labs\":{\"Troponin-I\":\"0.45 ng/mL\"},\"medications\":[\"Metformin\",\"Lisinopril\",\"A...",
+      "status" : "Captured"
+    }, {
+      "title" : "Inquisitor Request",
+      "detail" : "patient_json: {\"demographics\":{\"age\":\"74\",\"sex\":\"female\"},\"vitals\":{\"heart_rate\":\"112 bpm\",\"blood_pressure\":\"178/94\",\"o2_saturation\":\"89%\"},\"labs\":{\"Troponin-I\":\"0.45 ng/mL\"},\"medications\":[\"Metformin\",\"Lisinopril\",\"A...",
+      "status" : "Captured"
+    } ],
+    "pastCases" : [ ],
+    "memoryUpdates" : [ ],
+    "scribeOutput" : {
+      "summary" : "Uncertain with post-scribe pipeline trace persisted.",
+      "confidenceBand" : "85% - 95%",
+      "rounds" : 2,
+      "certificate" : "Consensus certified by CORTEX with full trace.",
+      "timeline" : [ {
+        "time" : "2026-04-12T04:39:54.472073100Z",
+        "event" : "Scribe normalization completed."
+      }, {
+        "time" : "2026-04-12T04:39:54.472073100Z",
+        "event" : "Post-scribe multi-agent pipeline executed."
+      } ]
+    }
+  }, {
+    "id" : "cx-live-1775969768166",
+    "caseId" : "123",
+    "title" : "Live Deliberation for 123",
+    "caseSummary" : "Patient case with Acute-onset epigastric distress and profuse diaphoresis. Graph tracks post-scribe flow between agents.",
+    "initialPrompt" : "CORTEX presiding. Debate in 3 rounds with strict uncertainty checks and evidence reconciliation.",
+    "finalDiagnosis" : "Insufficient evidence to reach a definitive diagnosis.",
+    "diagnosisScores" : {
+      "Insufficient evidence to reach a definitive diagnosis." : 90
+    },
+    "agents" : [ {
+      "name" : "CORTEX",
+      "role" : "Orchestrator",
+      "color" : "#0f172a",
+      "confidence" : 85,
+      "status" : "active"
+    }, {
+      "name" : "Cardiac Advocate",
+      "role" : "Advocate",
+      "color" : "#ef4444",
+      "confidence" : 64,
+      "status" : "active"
+    }, {
+      "name" : "Simulator",
+      "role" : "Forecaster",
+      "color" : "#eab308",
+      "confidence" : 52,
+      "status" : "idle"
+    }, {
+      "name" : "Inquisitor",
+      "role" : "Info Seeker",
+      "color" : "#06b6d4",
+      "confidence" : 50,
+      "status" : "idle"
+    }, {
+      "name" : "Skeptic",
+      "role" : "Challenger",
+      "color" : "#dc2626",
+      "confidence" : 50,
+      "status" : "speaking"
+    }, {
+      "name" : "Scribe",
+      "role" : "Court Reporter",
+      "color" : "#22c55e",
+      "confidence" : 90,
+      "status" : "idle"
+    } ],
+    "steps" : [ {
+      "id" : "cx-live-1775969768166-r1-s1",
+      "round" : 1,
+      "step" : 1,
+      "speaker" : "Scribe",
+      "role" : "Court Reporter",
+      "type" : "scribe",
+      "content" : "74-year-old female with a history of end-stage renal disease (ESRD) and Type 2 Diabetes presents to the ED with acute-onset epigastric distress and profuse diaphoresis that began 2 hours ago. On arrival, she is visibly tachypneic and appears 'gray.'\n\nInitial vitals: Heart rate 112 bpm (sinus tachycardia), Blood Pressure 178/94, and O2 saturation 89% on room air. Physical exa...",
+      "delayMs" : 2000,
+      "scribeNote" : "Scribe event logged in pipeline."
+    }, {
+      "id" : "cx-live-1775969768166-r1-s2",
+      "round" : 1,
+      "step" : 2,
+      "speaker" : "Scribe",
+      "role" : "Court Reporter",
+      "type" : "scribe",
+      "content" : "{\"demographics\":{\"age\":\"74\",\"sex\":\"female\"},\"vitals\":{\"heart_rate\":\"112 bpm\",\"blood_pressure\":\"178/94\",\"o2_saturation\":\"89%\"},\"labs\":{\"Troponin-I\":\"0.45 ng/mL\"},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"Acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"Acute-onset epigastric distress ...",
+      "delayMs" : 2000,
+      "scribeNote" : "Scribe event logged in pipeline."
+    }, {
+      "id" : "cx-live-1775969768166-r1-s3",
+      "round" : 1,
+      "step" : 3,
+      "speaker" : "Cardiac Advocate",
+      "role" : "Advocate",
+      "type" : "claim",
+      "content" : "{\"demographics\":{\"age\":\"74\",\"sex\":\"female\"},\"vitals\":{\"heart_rate\":\"112 bpm\",\"blood_pressure\":\"178/94\",\"o2_saturation\":\"89%\"},\"labs\":{\"Troponin-I\":\"0.45 ng/mL\"},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"Acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"Acute-onset epigastric distress ...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s4",
+      "round" : 1,
+      "step" : 4,
+      "speaker" : "Cardiac Advocate",
+      "role" : "Advocate",
+      "type" : "response",
+      "content" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"supporting_evidence\":[\"Elevated Troponin-I level (0.45 ng/mL)\",\"Tachycardia (112 bpm)\",\"Hypertension (178/94 mmHg)\",\"Acute-onset epigastric distress and profuse diaphoresis\"],\"proposed_treatment\":[\"Administer Aspirin 325mg PO\",\"Administer Nitroglycerin 0.4mg SL q 5 minutes ...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s5",
+      "round" : 1,
+      "step" : 5,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "claim",
+      "content" : "{\"demographics\":{\"age\":\"74\",\"sex\":\"female\"},\"vitals\":{\"heart_rate\":\"112 bpm\",\"blood_pressure\":\"178/94\",\"o2_saturation\":\"89%\"},\"labs\":{\"Troponin-I\":\"0.45 ng/mL\"},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"Acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"Acute-onset epigastric distress ...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s6",
+      "round" : 1,
+      "step" : 6,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "response",
+      "content" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS)\",\"supporting_evidence\":[\"Elevated troponin levels (0.45 ng/mL)\",\"Tachycardia (heart rate: 112 bpm)\",\"Hypertension (blood pressure: 178/94)\",\"Acute-onset epigastric distress and profuse diaphoresis\"],\"proposed_treatment\":[\"Aspirin administration\",\"Oxygen therapy\",\"Nitroglycerin administration\",\"Elevated troponin levels\",\"ECG monitor...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s7",
+      "round" : 1,
+      "step" : 7,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "claim",
+      "content" : "{\"demographics\":{\"age\":\"74\",\"sex\":\"female\"},\"vitals\":{\"heart_rate\":\"112 bpm\",\"blood_pressure\":\"178/94\",\"o2_saturation\":\"89%\"},\"labs\":{\"Troponin-I\":\"0.45 ng/mL\"},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"Acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"Acute-onset epigastric distress ...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s8",
+      "round" : 1,
+      "step" : 8,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "response",
+      "content" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS)\",\"supporting_evidence\":[\"Elevated heart rate (112 bpm)\",\"Hypertension (178/94)\",\"Low oxygen saturation (89%)\",\"Elevated Troponin-I levels (0.45 ng/mL)\",\"Patient's age and sex (74-year-old female)\"],\"proposed_treatment\":[\"Administer Aspirin 325mg orally\",\"Initiate Oxygen Therapy\",\"Order ECG and Troponin levels\",\"Consider Unfractiona...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s9",
+      "round" : 1,
+      "step" : 9,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "claim",
+      "content" : "{\"demographics\":{\"age\":\"74\",\"sex\":\"female\"},\"vitals\":{\"heart_rate\":\"112 bpm\",\"blood_pressure\":\"178/94\",\"o2_saturation\":\"89%\"},\"labs\":{\"Troponin-I\":\"0.45 ng/mL\"},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"Acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"Acute-onset epigastric distress ...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s10",
+      "round" : 1,
+      "step" : 10,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "response",
+      "content" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS)\",\"supporting_evidence\":[\"Tachycardia (heart rate 112 bpm)\",\"Hypertension (blood pressure 178/94)\",\"Low oxygen saturation (89%)\",\"Elevated troponin-I levels (0.45 ng/mL)\",\"Acute-onset epigastric distress and profuse diaphoresis\"],\"proposed_treatment\":[\"Aspirin\",\"Pain management with Morphine\",\"Oxygen therapy\",\"Nitroglycerin\",\"Elevat...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s11",
+      "round" : 1,
+      "step" : 11,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "claim",
+      "content" : "{\"demographics\":{\"age\":\"74\",\"sex\":\"female\"},\"vitals\":{\"heart_rate\":\"112 bpm\",\"blood_pressure\":\"178/94\",\"o2_saturation\":\"89%\"},\"labs\":{\"Troponin-I\":\"0.45 ng/mL\"},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"Acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"Acute-onset epigastric distress ...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s12",
+      "round" : 1,
+      "step" : 12,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "response",
+      "content" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS)\",\"supporting_evidence\":[\"Elevated heart rate (112 bpm)\",\"Elevated blood pressure (178/94)\",\"Low oxygen saturation (89%)\",\"Elevated Troponin-I (0.45 ng/mL)\"],\"proposed_treatment\":[\"Administer Aspirin\",\"Administer Nitroglycerin\",\"Administer Morphine\",\"Order ECG and Troponin levels\",\"Consider angiography and possible PCI\"],\"confidence...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s13",
+      "round" : 1,
+      "step" : 13,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "claim",
+      "content" : "{\"demographics\":{\"age\":\"74\",\"sex\":\"female\"},\"vitals\":{\"heart_rate\":\"112 bpm\",\"blood_pressure\":\"178/94\",\"o2_saturation\":\"89%\"},\"labs\":{\"Troponin-I\":\"0.45 ng/mL\"},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"Acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"Acute-onset epigastric distress ...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s14",
+      "round" : 1,
+      "step" : 14,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "response",
+      "content" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS)\",\"supporting_evidence\":[\"Elevated troponin levels (0.45 ng/mL)\",\"Tachycardia (112 bpm)\",\"Hypertension (178/94)\",\"Low oxygen saturation (89%)\"],\"proposed_treatment\":[\"Aspirin administration\",\"Oxygen therapy\",\"Nitroglycerin administration\",\"Elevated troponin levels indicate myocardial damage, so we need to consider coronary angiograp...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s15",
+      "round" : 1,
+      "step" : 15,
+      "speaker" : "Simulator",
+      "role" : "Forecaster",
+      "type" : "simulation",
+      "content" : "patient_json: {\"demographics\":{\"age\":\"74\",\"sex\":\"female\"},\"vitals\":{\"heart_rate\":\"112 bpm\",\"blood_pressure\":\"178/94\",\"o2_saturation\":\"89%\"},\"labs\":{\"Troponin-I\":\"0.45 ng/mL\"},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"Acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"Acute-onset epigas...",
+      "delayMs" : 2000,
+      "simulationNote" : "Simulation update from live pipeline."
+    }, {
+      "id" : "cx-live-1775969768166-r1-s16",
+      "round" : 1,
+      "step" : 16,
+      "speaker" : "Simulator",
+      "role" : "Forecaster",
+      "type" : "simulation",
+      "content" : "{\"medications_analyzed\":[\"Aspirin\",\"Nitroglycerin\"],\"critical_risks\":[\"Risk of bleeding due to Aspirin\",\"Risk of hypotension due to Nitroglycerin\"],\"absolute_contraindications\":[\"Penicillin allergy\"],\"recommended_monitoring\":[\"Monitor for signs of bleeding due to Aspirin\",\"Monitor for signs of hypotension due to Nitroglycerin\",\"Monitor renal function due to ESRD\"],\"risk_scor...",
+      "delayMs" : 2000,
+      "simulationNote" : "Simulation update from live pipeline."
+    }, {
+      "id" : "cx-live-1775969768166-r1-s17",
+      "round" : 1,
+      "step" : 17,
+      "speaker" : "Inquisitor",
+      "role" : "Info Seeker",
+      "type" : "info",
+      "content" : "patient_json: {\"demographics\":{\"age\":\"74\",\"sex\":\"female\"},\"vitals\":{\"heart_rate\":\"112 bpm\",\"blood_pressure\":\"178/94\",\"o2_saturation\":\"89%\"},\"labs\":{\"Troponin-I\":\"0.45 ng/mL\"},\"medications\":[\"Metformin\",\"Lisinopril\",\"Aspirin\"],\"allergies\":[\"Penicillin\"],\"chief_complaint\":\"Acute-onset epigastric distress and profuse diaphoresis\",\"history_of_present_illness\":\"Acute-onset epigas...",
+      "delayMs" : 2000,
+      "infoRequest" : "Live data quality check recorded."
+    }, {
+      "id" : "cx-live-1775969768166-r1-s18",
+      "round" : 1,
+      "step" : 18,
+      "speaker" : "Inquisitor",
+      "role" : "Info Seeker",
+      "type" : "info",
+      "content" : "{\"assumed_but_unverified\":[\"Patient's cardiac risk factors are not explicitly stated\",\"The relationship between the patient's symptoms and lab results is not fully explained\",\"The likelihood of alternative diagnoses is not quantified\"],\"critical_missing_tests\":[\"ECG to confirm ST-Elevation Myocardial Infarction (STEMI)\",\"Cardiac biomarkers (e.g. CK-MB, myoglobin) to confirm ...",
+      "delayMs" : 2000,
+      "infoRequest" : "Live data quality check recorded."
+    }, {
+      "id" : "cx-live-1775969768166-r1-s19",
+      "round" : 1,
+      "step" : 19,
+      "speaker" : "Skeptic",
+      "role" : "Challenger",
+      "type" : "challenge",
+      "content" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"supporting_evidence\":[\"Elevated Troponin-I level (0.45 ng/mL)\",\"Tachycardia (112 bpm)\",\"Hypertension (178/94 mmHg)\",\"Acute-onset epigastric distress and profuse diaphoresis\"],\"proposed_treatment\":[\"Administer Aspirin 325mg PO\",\"Administer Nitroglycerin 0.4mg SL q 5 minutes ...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s20",
+      "round" : 1,
+      "step" : 20,
+      "speaker" : "Skeptic",
+      "role" : "Challenger",
+      "type" : "challenge",
+      "content" : "{\"logical_fallacies\":[\"Appeal to probability\",\"Slippery slope fallacy\",\"False dichotomy\"],\"cognitive_biases\":[\"Confirmation bias\",\"Anchoring bias\",\"Availability heuristic\"],\"alternative_diagnoses\":[\"Gastroesophageal reflux disease (GERD)\",\"Anxiety\",\"Panic attack\",\"Acute gastritis\",\"Cardiac tamponade\"],\"severity_of_critique\":\"Severe\",\"confidence_penalty\":0.5,\"most_compelling_...",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s21",
+      "round" : 1,
+      "step" : 21,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "claim",
+      "content" : "transcript_length=9477, current_scores={cardiac=0.5, gi=0.5, psych=0.5, pulmonary=0.5, rare=0.5, vascular=0.5}",
+      "delayMs" : 2000
+    }, {
+      "id" : "cx-live-1775969768166-r1-s22",
+      "round" : 1,
+      "step" : 22,
+      "speaker" : "CORTEX",
+      "role" : "Orchestrator",
+      "type" : "response",
+      "content" : "{\"status\":\"ok\",\"winningHypothesis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"highestScore\":0.9,\"recommendHumanReview\":true,\"newScores\":{\"cardiac\":0.9,\"gi\":0.8,\"psych\":0.8,\"pulmonary\":0.8,\"rare\":0.8,\"vascular\":0.8}}",
+      "delayMs" : 2000
+    } ],
+    "evidence" : [ {
+      "title" : "Advocate Evidence",
+      "detail" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS) with possible ST-Elevation Myocardial Infarction (STEMI)\",\"supporting_evidence\":[\"Elevated Troponin-I level (0.45 ng/mL)\",\"Tachycardia (112 bpm)\",\"Hypertension (178/94 mmHg)..."
+    }, {
+      "title" : "Advocate Evidence",
+      "detail" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS)\",\"supporting_evidence\":[\"Elevated troponin levels (0.45 ng/mL)\",\"Tachycardia (heart rate: 112 bpm)\",\"Hypertension (blood pressure: 178/94)\",\"Acute-onset epigastric distress ..."
+    }, {
+      "title" : "Advocate Evidence",
+      "detail" : "{\"diagnosis\":\"Acute Coronary Syndrome (ACS)\",\"supporting_evidence\":[\"Elevated heart rate (112 bpm)\",\"Hypertension (178/94)\",\"Low oxygen saturation (89%)\",\"Elevated Troponin-I levels (0.45 ng/mL)\",\"Patient's age and se..."
+    } ],
+    "simulation" : [ {
+      "title" : "Simulator Branch",
+      "detail" : "{\"medications_analyzed\":[\"Aspirin\",\"Nitroglycerin\"],\"critical_risks\":[\"Risk of bleeding due to Aspirin\",\"Risk of hypotension due to Nitroglycerin\"],\"absolute_contraindications\":[\"Penicillin allergy\"],\"recommended_monitoring\":[\"Monitor fo..."
+    } ],
+    "infoRequests" : [ {
+      "title" : "Inquisitor Request",
+      "detail" : "patient_json: {\"demographics\":{\"age\":\"74\",\"sex\":\"female\"},\"vitals\":{\"heart_rate\":\"112 bpm\",\"blood_pressure\":\"178/94\",\"o2_saturation\":\"89%\"},\"labs\":{\"Troponin-I\":\"0.45 ng/mL\"},\"medications\":[\"Metformin\",\"Lisinopril\",\"A...",
+      "status" : "Captured"
+    } ],
+    "pastCases" : [ ],
+    "memoryUpdates" : [ ],
+    "scribeOutput" : {
+      "summary" : "Insufficient evidence to reach a definitive diagnosis. with post-scribe pipeline trace persisted.",
+      "confidenceBand" : "85% - 95%",
+      "rounds" : 1,
+      "certificate" : "Consensus certified by CORTEX with full trace.",
+      "timeline" : [ {
+        "time" : "2026-04-12T04:56:08.168641Z",
+        "event" : "Scribe normalization completed."
+      }, {
+        "time" : "2026-04-12T04:56:08.168641Z",
+        "event" : "Post-scribe multi-agent pipeline executed."
+      } ]
+    }
+  } ],
+  "graph" : {
+    "nodes" : [ {
+      "id" : "CORTEX",
+      "label" : "CORTEX",
+      "role" : "Orchestrator"
+    }, {
+      "id" : "Cardiac Advocate",
+      "label" : "Cardiac Advocate",
+      "role" : "Advocate"
+    }, {
+      "id" : "Simulator",
+      "label" : "Simulator",
+      "role" : "Forecaster"
+    }, {
+      "id" : "Inquisitor",
+      "label" : "Inquisitor",
+      "role" : "Info Seeker"
+    }, {
+      "id" : "Skeptic",
+      "label" : "Skeptic",
+      "role" : "Challenger"
+    } ],
+    "edges" : [ {
+      "from" : "Cardiac Advocate",
+      "to" : "CORTEX",
+      "weight" : 1,
+      "label" : "post-scribe flow"
+    }, {
+      "from" : "CORTEX",
+      "to" : "Simulator",
+      "weight" : 1,
+      "label" : "post-scribe flow"
+    }, {
+      "from" : "Simulator",
+      "to" : "Inquisitor",
+      "weight" : 1,
+      "label" : "post-scribe flow"
+    }, {
+      "from" : "Inquisitor",
+      "to" : "Skeptic",
+      "weight" : 1,
+      "label" : "post-scribe flow"
+    }, {
+      "from" : "Skeptic",
+      "to" : "CORTEX",
+      "weight" : 1,
+      "label" : "post-scribe flow"
+    } ],
+    "note" : "Graph excludes Scribe and focuses on post-scribe transitions."
+  }
+}

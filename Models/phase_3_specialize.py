@@ -33,7 +33,7 @@ BASE_DIR    = Path(__file__).resolve().parent
 DATA_DIR    = BASE_DIR / "data"
 ADAPTER_DIR = BASE_DIR / "adapters"
 
-MODEL_ID    = "Qwen/Qwen2.5-0.5B"   # base — we load CPT adapter on top
+MODEL_ID    = "Qwen/Qwen2.5-2.0B"   # base — we load CPT adapter on top
 VALID_ADVOCATES = ["cardiac", "pulmonary", "gi", "psych", "vascular", "rare"]
 
 # SFT config — higher LR than CPT, more epochs, smaller effective batch
@@ -41,7 +41,7 @@ VALID_ADVOCATES = ["cardiac", "pulmonary", "gi", "psych", "vascular", "rare"]
 SFT_CONFIG = {
     "per_device_train_batch_size": 2,
     "gradient_accumulation_steps": 2,    # effective batch = 4
-    "num_train_epochs":            3,    # 3 passes — enough for instruction following
+    "num_train_epochs":            4,    # 3 passes — enough for instruction following
     "learning_rate":               2e-4, # standard SFT LR
     "max_seq_length":              768,  # longer for instruction + response
     "warmup_ratio":                0.05,
@@ -172,7 +172,7 @@ def load_sft_data(advocate_name: str) -> Dataset:
     print(f"  Loaded {len(records)} SFT examples")
 
     # Cap for 0.5B model — 10k examples is plenty
-    MAX_EXAMPLES = 1_000
+    MAX_EXAMPLES = 5_000
     if len(records) > MAX_EXAMPLES:
         import random
         random.shuffle(records)

@@ -2,6 +2,7 @@ package com.shivsharan.backend.Auth;
 
 import java.io.IOException;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.core.Authentication;
@@ -16,6 +17,8 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class userNamePasswordFilter extends OncePerRequestFilter {
+
+    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
 
     @Autowired
     private AuthenticationManager authManager;
@@ -44,7 +47,9 @@ public class userNamePasswordFilter extends OncePerRequestFilter {
         } catch (AuthenticationException e) {
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
             response.setContentType("application/json");
-            response.getWriter().write("{\"error\":\"Authentication failed: " + e.getMessage() + "\"}");
+            response.getWriter().write(
+                OBJECT_MAPPER.writeValueAsString(new ApiErrorResponse("Authentication failed: " + e.getMessage()))
+            );
             return;
         }
 

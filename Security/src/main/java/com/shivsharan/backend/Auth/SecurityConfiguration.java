@@ -3,6 +3,7 @@ package com.shivsharan.backend.Auth;
 import java.util.Arrays;
 import java.util.Collections;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -25,6 +26,8 @@ import jakarta.servlet.http.HttpServletResponse;
 @EnableWebSecurity
 @EnableMethodSecurity(prePostEnabled = true, securedEnabled = true, jsr250Enabled = true)
 public class SecurityConfiguration {
+
+	private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
 
 	@Autowired
 	private JwtAuthenticationFilter jwtAuthenticationFilter;
@@ -68,20 +71,21 @@ public class SecurityConfiguration {
 			.csrf(csrf -> csrf.disable())
 			.authorizeHttpRequests(authz -> authz
 				.requestMatchers(org.springframework.http.HttpMethod.OPTIONS, "/**").permitAll()
+				.requestMatchers("/health", "/api/v1/health").permitAll()
 				.requestMatchers("/api/signUp", "/api/login", "/api/send-otp", "/api/verify-otp", "/api/refresh-token", "/api/trySending").permitAll()
 				.requestMatchers("/profile-images/**").permitAll()
 				.requestMatchers("/oauth2/**", "/login/oauth2/**").permitAll()
 				.requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
 				.requestMatchers("/api/user-info", "/api/change-password", "/api/logout", "/api/profile").authenticated()
 				.requestMatchers("/api/admin/**").hasRole("ADMIN")
-				.anyRequest().authenticated()
+				.anyRequest().permitAll()
 			)
 			.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
 			.exceptionHandling(exceptions -> exceptions
 				.authenticationEntryPoint((request, response, authException) -> {
 					response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
 					response.setContentType("application/json");
-					response.getWriter().write("{\"error\":\"Unauthorized\"}");
+					response.getWriter().write(OBJECT_MAPPER.writeValueAsString(new ApiErrorResponse("Unauthorized")));
 				})
 			)
 			.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);

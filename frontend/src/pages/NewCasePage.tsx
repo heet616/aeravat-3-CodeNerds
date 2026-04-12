@@ -22,9 +22,14 @@ type SpeechRecognitionLike = {
 
 type SpeechRecognitionCtor = new () => SpeechRecognitionLike;
 
+const API_BASE = "http://localhost:8082";
+
 const NewCasePage = () => {
   const navigate = useNavigate();
+<<<<<<< Updated upstream
   const { startSimulation } = useDebateSimulation();
+=======
+>>>>>>> Stashed changes
   const [inputMode, setInputMode] = useState<InputMode>("manual");
   const [symptoms, setSymptoms] = useState("");
   const [files, setFiles] = useState<string[]>([]);
@@ -35,6 +40,8 @@ const NewCasePage = () => {
   const [isListening, setIsListening] = useState(false);
   const [interimTranscript, setInterimTranscript] = useState("");
   const [voiceError, setVoiceError] = useState("");
+  const [submitError, setSubmitError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
 
   const speechApi =
@@ -156,6 +163,71 @@ const NewCasePage = () => {
     setInterimTranscript("");
   };
 
+  const buildClinicalText = () => {
+    const noteSection = symptoms.trim();
+    const fileSection = files.length > 0 ? `Uploaded report files: ${files.join(", ")}` : "";
+    const chatSection =
+      inputMode === "chat"
+        ? chatMessages
+            .filter((m) => m.from === "user")
+            .map((m) => m.text.trim())
+            .filter((text) => text.length > 0)
+            .join("\n")
+        : "";
+
+    return [noteSection, chatSection, fileSection].filter((section) => section.length > 0).join("\n\n").trim();
+  };
+
+  const handleSubmitCase = async () => {
+    if (isSubmitting) {
+      return;
+    }
+
+    const clinicalText = buildClinicalText();
+    if (!clinicalText) {
+      setSubmitError("Please provide clinical notes, chat details, or uploaded report context before submitting.");
+      return;
+    }
+
+    const patientId = `P-${Date.now()}`;
+
+    try {
+      setIsSubmitting(true);
+      setSubmitError("");
+
+      const response = await fetch(`${API_BASE}/api/v1/diagnose/text`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          patientId: patientId,
+          clinicalText: clinicalText,
+        }),
+      });
+
+      if (!response.ok) {
+        let message = "Failed to submit case.";
+        try {
+          const errorPayload = await response.json();
+          if (typeof errorPayload?.error === "string") {
+            message = errorPayload.error;
+          }
+        } catch {
+          // Ignore non-JSON error payloads.
+        }
+        throw new Error(message);
+      }
+
+      navigate("/arena");
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Could not connect to backend service.";
+      setSubmitError(message);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar variant="app" />
@@ -202,7 +274,15 @@ const NewCasePage = () => {
               />
             </BrutalCard>
 
+<<<<<<< Updated upstream
             <BrutalButton size="lg" className="w-full" onClick={submitCase}>Submit Case for Deliberation</BrutalButton>
+=======
+            {submitError && <div className="text-sm font-body text-destructive">{submitError}</div>}
+
+            <BrutalButton size="lg" className="w-full" onClick={handleSubmitCase} disabled={isSubmitting}>
+              {isSubmitting ? "Submitting..." : "Submit Case for Deliberation"}
+            </BrutalButton>
+>>>>>>> Stashed changes
           </div>
         )}
 
@@ -228,8 +308,14 @@ const NewCasePage = () => {
               />
               <BrutalButton onClick={sendChat}>Send</BrutalButton>
             </div>
+<<<<<<< Updated upstream
             <BrutalButton size="lg" className="w-full mt-4" onClick={submitCase}>
               Submit Case for Deliberation
+=======
+            {submitError && <div className="text-sm font-body text-destructive mt-3">{submitError}</div>}
+            <BrutalButton size="lg" className="w-full mt-3" onClick={handleSubmitCase} disabled={isSubmitting}>
+              {isSubmitting ? "Submitting..." : "Submit Case for Deliberation"}
+>>>>>>> Stashed changes
             </BrutalButton>
           </BrutalCard>
         )}
@@ -268,7 +354,15 @@ const NewCasePage = () => {
               />
             </BrutalCard>
 
+<<<<<<< Updated upstream
             <BrutalButton size="lg" className="w-full" onClick={submitCase}>Submit Case for Deliberation</BrutalButton>
+=======
+            {submitError && <div className="text-sm font-body text-destructive">{submitError}</div>}
+
+            <BrutalButton size="lg" className="w-full" onClick={handleSubmitCase} disabled={isSubmitting}>
+              {isSubmitting ? "Submitting..." : "Submit Case for Deliberation"}
+            </BrutalButton>
+>>>>>>> Stashed changes
           </div>
         )}
       </main>

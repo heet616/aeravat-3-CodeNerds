@@ -1,0 +1,73 @@
+{
+  "patientId" : "P-1775970692743",
+  "runId" : "20260412104132743",
+  "status" : "in_progress",
+  "updatedAt" : "2026-04-12T05:11:32.743324300Z",
+  "inputClinicalText" : "{\"patientId\":\"P-1775970692419\",\"clinicalText\":\"74-year-old female with a history of end-stage renal disease (ESRD) and Type 2 Diabetes presents to the ED with acute-onset epigastric distress and profuse diaphoresis that began 2 hours ago. On arrival, she is visibly tachypneic and appears 'gray.'\\n\\nInitial vitals: Heart rate 112 bpm (sinus tachycardia), Blood Pressure 178/94, and O2 saturation 89% on room air. Physical exam reveals bibasilar crackles on lung auscultation and an S3 gallop.\\n\\nStat ECG shows t-wave inversions in the precordial leads but no definitive ST-elevation. Labs show an initial Troponin-I of 0.45 ng/mL, which is mildly elevated. Patient is currently prescribed Metformin, Lisinopril, and Aspirin. She has a known allergy to Penicillin (hives). Differential diagnosis remains open between NSTEMI and Acute Decompensated Heart Failure.74-year-old female with a history of end-stage renal disease (ESRD) and Type 2 Diabetes presents to the ED with acute-onset epigastric distress and profuse diaphoresis that began 2 hours ago. On arrival, she is visibly tachypneic and appears 'gray.'\\n\\nInitial vitals: Heart rate 112 bpm (sinus tachycardia), Blood Pressure 178/94, and O2 saturation 89% on room air. Physical exam reveals bibasilar crackles on lung auscultation and an S3 gallop.\\n\\nStat ECG shows t-wave inversions in the precordial leads but no definitive ST-elevation. Labs show an initial Troponin-I of 0.45 ng/mL, which is mildly elevated. Patient is currently prescribed Metformin, Lisinopril, and Aspirin. She has a known allergy to Penicillin (hives). Differential diagnosis remains open between NSTEMI and Acute Decompensated Heart Failure.\"}",
+  "scenario" : {
+    "id" : "cx-live-20260412104132743",
+    "caseId" : "P-1775970692743",
+    "title" : "Live Deliberation for P-1775970692743",
+    "caseSummary" : "In progress case. Post-scribe graph will stream as the run advances.",
+    "initialPrompt" : "CORTEX presiding. Debate in 3 rounds with strict uncertainty checks and evidence reconciliation.",
+    "finalDiagnosis" : "Pending",
+    "diagnosisScores" : {
+      "cardiac" : 50,
+      "gi" : 50,
+      "psych" : 50,
+      "pulmonary" : 50,
+      "rare" : 50,
+      "vascular" : 50
+    },
+    "agents" : [ {
+      "name" : "CORTEX",
+      "role" : "Orchestrator",
+      "color" : "#0f172a",
+      "confidence" : 85,
+      "status" : "active"
+    }, {
+      "name" : "Cardiac Advocate",
+      "role" : "Advocate",
+      "color" : "#ef4444",
+      "confidence" : 64,
+      "status" : "active"
+    }, {
+      "name" : "Simulator",
+      "role" : "Forecaster",
+      "color" : "#eab308",
+      "confidence" : 52,
+      "status" : "idle"
+    }, {
+      "name" : "Inquisitor",
+      "role" : "Info Seeker",
+      "color" : "#06b6d4",
+      "confidence" : 50,
+      "status" : "idle"
+    }, {
+      "name" : "Skeptic",
+      "role" : "Challenger",
+      "color" : "#dc2626",
+      "confidence" : 50,
+      "status" : "speaking"
+    }, {
+      "name" : "Scribe",
+      "role" : "Court Reporter",
+      "color" : "#22c55e",
+      "confidence" : 90,
+      "status" : "idle"
+    } ],
+    "steps" : [ ],
+    "evidence" : [ ],
+    "simulation" : [ ],
+    "infoRequests" : [ ],
+    "pastCases" : [ ],
+    "memoryUpdates" : [ ],
+    "scribeOutput" : {
+      "summary" : "Case started. Awaiting completion.",
+      "confidenceBand" : "N/A",
+      "rounds" : 0,
+      "certificate" : "In progress.",
+      "timeline" : [ ]
+    }
+  }
+}

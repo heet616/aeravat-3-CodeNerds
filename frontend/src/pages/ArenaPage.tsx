@@ -21,6 +21,7 @@ const roleStyle = (role: string) => {
   return { fill: "#0c1a3a", stroke: "#1e40af", textColor: "#93c5fd", accent: "#3b82f6" };
 };
 
+<<<<<<< Updated upstream
 const edgeColor = (action: string) => {
   if (action.includes("MEMORY")) return "#a78bfa";
   if (action.includes("SIMULATION")) return "#facc15";
@@ -62,6 +63,55 @@ const ArenaPage = () => {
     markSimulationRedirected,
   } = useDebateSimulation();
   const navigate = useNavigate();
+=======
+const API_BASE = "http://localhost:8082";
+
+const toLegacyDebateJson = (payload: any) => {
+  if (!payload) {
+    return debateJson;
+  }
+
+  const graph = payload.graph ?? payload;
+  const nodes = Array.isArray(graph.nodes) ? graph.nodes : [];
+  const edges = Array.isArray(graph.edges) ? graph.edges : [];
+
+  if (nodes.length === 0 && edges.length === 0) {
+    return debateJson;
+  }
+
+  const mappedNodes = nodes.map((n: any, i: number) => ({
+    id: `agent_${String(n.id ?? n.label ?? i).toLowerCase().replace(/[^a-z0-9]+/g, "_")}`,
+    label: String(n.label ?? n.id ?? `Node ${i + 1}`),
+    type: String(n.role ?? "Advocate"),
+    status: "active",
+    current_belief: typeof n.confidence === "number" ? n.confidence / 100 : undefined,
+  }));
+
+  const idByLabel: Record<string, string> = {};
+  mappedNodes.forEach((n: any) => {
+    idByLabel[n.label] = n.id;
+  });
+
+  const mappedEdges = edges.map((e: any, i: number) => ({
+    step: i + 1,
+    source: idByLabel[String(e.from ?? "")] ?? "agent_cortex",
+    target: idByLabel[String(e.to ?? "")] ?? "agent_cortex",
+    action_type: String(e.label ?? "FLOW").toUpperCase().replace(/[^A-Z0-9]+/g, "_"),
+    content: String(e.label ?? "post-scribe flow"),
+    belief_impact: typeof e.weight === "number" ? Math.min(1, e.weight / 10) : null,
+  }));
+
+  return {
+    debate_id: payload.caseId ?? payload.id ?? "LIVE",
+    status: mappedEdges.length > 0 ? "IN_PROGRESS" : "IDLE",
+    nodes: mappedNodes,
+    edges: mappedEdges,
+  };
+};
+
+const ArenaPage = () => {
+  const [liveDebateJson, setLiveDebateJson] = useState(debateJson);
+>>>>>>> Stashed changes
   const [activeTab, setActiveTab] = useState(0);
   const [viewMode, setViewMode] = useState<"chat" | "graph">("chat");
   const [selectedElement, setSelectedElement] = useState<SelectedElement>(null);
@@ -83,6 +133,7 @@ const ArenaPage = () => {
   }, []);
 
   useEffect(() => {
+<<<<<<< Updated upstream
     if (status !== "completed" || simulationRedirected) {
       return;
     }
@@ -95,12 +146,52 @@ const ArenaPage = () => {
     return () => window.clearTimeout(timeoutId);
   }, [markSimulationRedirected, navigate, simulationRedirected, status]);
 
+=======
+    let mounted = true;
+
+    const load = async () => {
+      try {
+        const currentRes = await fetch(`${API_BASE}/api/v1/debate/current`);
+        const current = await currentRes.json();
+
+        const hasCurrent = current && typeof current === "object" && Object.keys(current).length > 0;
+        if (hasCurrent) {
+          if (mounted) {
+            setLiveDebateJson(toLegacyDebateJson(current));
+          }
+          return;
+        }
+
+        const lastRes = await fetch(`${API_BASE}/api/v1/debate/last-complete`);
+        const last = await lastRes.json();
+        if (mounted) {
+          setLiveDebateJson(toLegacyDebateJson(last));
+        }
+      } catch {
+        if (mounted) {
+          setLiveDebateJson(debateJson);
+        }
+      }
+    };
+
+    load();
+    const timer = window.setInterval(load, 5000);
+
+    return () => {
+      mounted = false;
+      window.clearInterval(timer);
+    };
+  }, []);
+
+  // Spacious layout: CORTEX center, satellites at generous radius
+>>>>>>> Stashed changes
   const layout = useMemo(() => {
     const positions: Record<string, { x: number; y: number }> = {};
     const width = dimensions.width || 800;
     const columns = Math.max(3, Math.min(5, graphNodes.length || 1));
     const columnSpacing = Math.max(160, (width - 180) / Math.max(1, columns - 1));
 
+<<<<<<< Updated upstream
     graphNodes.forEach((node, index) => {
       const row = Math.floor(index / columns);
       const column = index % columns;
@@ -109,6 +200,16 @@ const ArenaPage = () => {
       positions[node.id] = {
         x: 90 + column * columnSpacing + spread,
         y: 110 + row * 120 + roleLift + ((hashString(node.agentName) % 5) - 2) * 7,
+=======
+    positions["agent_cortex"] = { x: cx, y: cy };
+
+    const others = liveDebateJson.nodes.filter((n) => n.id !== "agent_cortex");
+    others.forEach((n, i) => {
+      const angle = (i / others.length) * 2 * Math.PI - Math.PI / 2;
+      positions[n.id] = {
+        x: cx + radius * Math.cos(angle),
+        y: cy + radius * Math.sin(angle),
+>>>>>>> Stashed changes
       };
     });
 
@@ -272,6 +373,7 @@ const ArenaPage = () => {
 
                 <rect width="100%" height="100%" fill="url(#grid-dots)" />
 
+<<<<<<< Updated upstream
                 {graphEdges.map((edge, index) => {
                   const path = getEdgePath(edge, index);
                   if (!path) {
@@ -279,6 +381,15 @@ const ArenaPage = () => {
                   }
                   const selected = selectedElement?.type === "edge" && (selectedElement.data as GraphEdgeInstance).id === edge.id;
                   const color = edgeColor(edge.action);
+=======
+                {/* ── EDGES ── */}
+                {liveDebateJson.edges.map((edge, i) => {
+                  const pathData = getEdgePath(edge, i);
+                  if (!pathData) return null;
+                  const { d, cx: lcx, cy: lcy } = pathData;
+                  const isSelected = selectedElement?.type === "edge" && selectedElement.data.step === edge.step;
+                  const color = getEdgeColor(edge.action_type);
+>>>>>>> Stashed changes
 
                   return (
                     <g key={edge.id}>
@@ -310,6 +421,7 @@ const ArenaPage = () => {
                   );
                 })}
 
+<<<<<<< Updated upstream
                 {graphNodes.map((node) => {
                   const position = layout[node.id];
                   if (!position) {
@@ -317,6 +429,18 @@ const ArenaPage = () => {
                   }
                   const style = roleStyle(node.role);
                   const selected = selectedElement?.type === "node" && (selectedElement.data as GraphNodeInstance).id === node.id;
+=======
+                {/* ── NODES ── */}
+                {liveDebateJson.nodes.map((node) => {
+                  const pos = layout[node.id];
+                  if (!pos) return null;
+                  const isSelected = selectedElement?.type === "node" && selectedElement.data.id === node.id;
+                  const style = getNodeStyle(node.type, node.status);
+                  const isCortex = node.id === "agent_cortex";
+                  const w = isCortex ? 100 : NODE_W;
+                  const h = isCortex ? 52 : NODE_H;
+                  const isAbandoned = node.status === "abandoned";
+>>>>>>> Stashed changes
 
                   return (
                     <g
