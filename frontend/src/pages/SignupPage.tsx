@@ -15,6 +15,7 @@ const SignupPage = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError("");
     if (password !== confirm) {
       setError("Passwords don't match");
       return;
@@ -24,31 +25,10 @@ const SignupPage = () => {
       return;
     }
 
-    try {
-      const response = await fetch('http://localhost:8080/api/signUp', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          username: name,
-          password: password,
-          email: email
-        })
-      });
-
-      if (response.ok) {
-        setError("");
-        const token = response.headers.get("Authorization");
-        setAuthenticated(token);
-        navigate("/dashboard");
-      } else {
-        const data = await response.json();
-        setError(data.message || "Sign up failed");
-      }
-    } catch (err) {
-      setError("Unable to connect to server");
-    }
+    localStorage.setItem("displayName", name.trim());
+    localStorage.setItem("displayEmail", email.trim());
+    setAuthenticated("frontend-session");
+    navigate("/dashboard");
   };
 
   return (

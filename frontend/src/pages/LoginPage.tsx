@@ -15,29 +15,14 @@ const LoginPage = () => {
 		e.preventDefault();
 		setError("");
 
-		try {
-			const response = await fetch('http://localhost:8080/api/login', {
-				method: 'POST',
-				headers: {
-					'Content-Type': 'application/json'
-				},
-				body: JSON.stringify({
-					username: username,
-					password: password
-				})
-			});
-
-			if (response.ok) {
-				await response.json();
-				const token = response.headers.get("Authorization");
-				setAuthenticated(token);
-				navigate("/dashboard");
-			} else {
-				setError("Invalid username or password");
-			}
-		} catch (err) {
-			setError("Unable to connect to server");
+		if (!username.trim() || !password.trim()) {
+			setError("Enter a username and password to continue");
+			return;
 		}
+
+		localStorage.setItem("displayName", username.trim());
+		setAuthenticated("frontend-session");
+		navigate("/dashboard");
 	};
 
 	return (

@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import BrutalButton from "@/components/BrutalButton";
 import BrutalInput from "@/components/BrutalInput";
 import BrutalCard from "@/components/BrutalCard";
 import { Mic, MessageSquare, Square, Upload } from "lucide-react";
+import { useDebateSimulation } from "@/context/DebateSimulationContext";
 
 type InputMode = "manual" | "chat" | "voice";
 
@@ -21,6 +23,8 @@ type SpeechRecognitionLike = {
 type SpeechRecognitionCtor = new () => SpeechRecognitionLike;
 
 const NewCasePage = () => {
+  const navigate = useNavigate();
+  const { startSimulation } = useDebateSimulation();
   const [inputMode, setInputMode] = useState<InputMode>("manual");
   const [symptoms, setSymptoms] = useState("");
   const [files, setFiles] = useState<string[]>([]);
@@ -71,6 +75,24 @@ const NewCasePage = () => {
       { from: "system", text: "Got it. Any relevant medical history or medications?" },
     ]);
     setChatInput("");
+  };
+
+  const submitCase = () => {
+    const chatSummary = chatMessages
+      .map((message) => `${message.from === "user" ? "User" : "System"}: ${message.text}`)
+      .join("\n");
+
+    startSimulation({
+      mode: inputMode,
+      notes:
+        inputMode === "chat"
+          ? chatSummary
+          : symptoms.trim() || "New case submitted from the frontend intake flow.",
+      transcript: inputMode === "voice" ? symptoms.trim() : "",
+      files,
+    });
+
+    navigate("/arena");
   };
 
   const startListening = () => {
@@ -180,7 +202,7 @@ const NewCasePage = () => {
               />
             </BrutalCard>
 
-            <BrutalButton size="lg" className="w-full">Submit Case for Deliberation</BrutalButton>
+            <BrutalButton size="lg" className="w-full" onClick={submitCase}>Submit Case for Deliberation</BrutalButton>
           </div>
         )}
 
@@ -206,6 +228,9 @@ const NewCasePage = () => {
               />
               <BrutalButton onClick={sendChat}>Send</BrutalButton>
             </div>
+            <BrutalButton size="lg" className="w-full mt-4" onClick={submitCase}>
+              Submit Case for Deliberation
+            </BrutalButton>
           </BrutalCard>
         )}
 
@@ -243,7 +268,7 @@ const NewCasePage = () => {
               />
             </BrutalCard>
 
-            <BrutalButton size="lg" className="w-full">Submit Case for Deliberation</BrutalButton>
+            <BrutalButton size="lg" className="w-full" onClick={submitCase}>Submit Case for Deliberation</BrutalButton>
           </div>
         )}
       </main>

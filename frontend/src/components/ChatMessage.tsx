@@ -7,7 +7,7 @@ interface ChatMessageProps {
   content: string;
   color: string;
   timestamp?: string;
-  type?: "claim" | "evidence" | "challenge" | "response" | "info";
+  type?: "claim" | "evidence" | "challenge" | "response" | "info" | "simulation" | "memory" | "scribe";
 }
 
 const typeBadge: Record<string, string> = {
@@ -16,6 +16,9 @@ const typeBadge: Record<string, string> = {
   challenge: "bg-destructive text-destructive-foreground",
   response: "bg-muted text-foreground",
   info: "bg-secondary text-secondary-foreground",
+  simulation: "bg-yellow-200 text-cortex-black",
+  memory: "bg-violet-200 text-cortex-black",
+  scribe: "bg-green-200 text-cortex-black",
 };
 
 const ChatMessage = ({ agentName, role, content, color, timestamp, type = "info" }: ChatMessageProps) => (
